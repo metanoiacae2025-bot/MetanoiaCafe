@@ -653,13 +653,21 @@ window.menuData = [
         "available": true,
         "image": "images/CakeShokolati.jpeg"
       },
-            {
+      {
         "name": "کیک نوتلایی",
         "price": "300،000",
         "subtitle": "",
         "tags": ["نوتلا فندقی"],
         "available": true,
-        "image": "images/CakeShokolati.jpeg"
+        "image": "images/NutellaFandogh.jpg"
+      },
+      {
+        "name": "پروتئین بار ورزشی",
+        "price": "270،000",
+        "subtitle": "چهارمغز یا پسته به همراه کنجد و عسل",
+        "tags": ["رژیمی"],
+        "available": true,
+        "image": "images/ProteinBarSport.jpg"
       },
       {
         "name": "تیرامیتسو",
@@ -705,7 +713,7 @@ window.menuData = [
         "subtitle": "نان تست پروتئینی، کره بادام زمینی، موز، پودر دارچین",
         "tags": [],
         "available": true,
-        "image": ""
+        "image": "images/ToastRegimi.jpg"
       },
       {
         "name": "اوتمیل",
