@@ -66,7 +66,7 @@ window.menuData = [
       {
         "name": "لاته نوتلا",
         "subtitle": "طعم جذاب شکلات نوتلا اصل",
-        "price": "315،000",
+        "price": "330،000",
         "tags": [
           "محبوب"
         ],
@@ -76,7 +76,7 @@ window.menuData = [
       {
         "name": "لاته نوتلا توت فرنگی",
         "subtitle": "طعم جذاب شکلات نوتلا اصل به همراه سیروپ توت فرنگی",
-        "price": "345،000",
+        "price": "350،000",
         "tags": [
           "طعمی خاص"
         ],
@@ -84,9 +84,19 @@ window.menuData = [
         "image": "images/Latteh.jpg"
       },
       {
-        "name": "لاته دارچین عسل",
-        "subtitle": "ترکیب گرم دارچین و عسل کوهی",
-        "price": "325،000",
+        "name": "لاته دارچین عسل(قهوه روبوستا)",
+        "subtitle": "ترکیب گرم دارچین و عسل کوهی، قهوه روبوستا",
+        "price": "330،000",
+        "tags": [
+          "شیرین و گرم"
+        ],
+        "available": true,
+        "image": "images/Latteh.jpg"
+      },
+            {
+        "name": "(قهوه عربیکا)لاته دارچین عسل",
+        "subtitle": "ترکیب گرم دارچین و عسل کوهی، قهوه روبوستا",
+        "price": "350،000",
         "tags": [
           "شیرین و گرم"
         ],
@@ -527,9 +537,15 @@ window.menuData = [
         "name": "چای سیاه",
         "price": "75،000",
         "subtitle": "چای دمی لاهیجان",
-        "tags": [
-          "سنتی"
-        ],
+        "tags": ["سنتی"],
+        "available": true,
+        "image": "images/Tea.jpeg"
+      },
+      {
+        "name": "چای سیاه با باقلوا گردویی",
+        "price": "60،000",
+        "subtitle": "چای دمی لاهیجان",
+        "tags": [],
         "available": true,
         "image": "images/Tea.jpeg"
       },
@@ -537,9 +553,7 @@ window.menuData = [
         "name": "چای هل و دارچین",
         "price": "105،000",
         "subtitle": "چای دمی لاهیجان، دانه هل، چوب دارچین",
-        "tags": [
-          "معطر"
-        ],
+        "tags": ["معطر"],
         "available": true,
         "image": "images/Tea.jpeg"
       },
@@ -619,7 +633,31 @@ window.menuData = [
         "name": "کیک اکسترا چاکلت",
         "price": "250،000",
         "subtitle": "",
-        "tags": ["شکلاتی"],
+        "tags": ["شکلات تلخ"],
+        "available": true,
+        "image": "images/CakeShokolati.jpeg"
+      },
+      {
+        "name": "کیک سنسباستین",
+        "price": "250،000",
+        "subtitle": "",
+        "tags": [],
+        "available": true,
+        "image": "images/CakeShokolati.jpeg"
+      },
+      {
+        "name": "چیزکیک نیویورکی",
+        "price": "250،000",
+        "subtitle": "",
+        "tags": ["نوستالژی"],
+        "available": true,
+        "image": "images/CakeShokolati.jpeg"
+      },
+            {
+        "name": "کیک نوتلایی",
+        "price": "300،000",
+        "subtitle": "",
+        "tags": ["نوتلا فندقی"],
         "available": true,
         "image": "images/CakeShokolati.jpeg"
       },
@@ -644,7 +682,7 @@ window.menuData = [
         "price": "150،000",
         "subtitle": "انتخابی طعم های سیب و دارچین، پروتئینی، کره بادام زمینی، دابل چاکلت، نوتلا، گردو شکلاتی",
         "tags": [],
-        "available": true,
+        "available": false,
         "image": "images/Cookie.jpg"
       }
     ]
@@ -663,7 +701,7 @@ window.menuData = [
       },
       {
         "name": "تست رژیمی",
-        "price": "280،000",
+        "price": "300،000",
         "subtitle": "نان تست پروتئینی، کره بادام زمینی، موز، پودر دارچین",
         "tags": [],
         "available": true,
@@ -674,7 +712,7 @@ window.menuData = [
         "price": "350،000",
         "subtitle": "جو دوسر صبحانه ای، موز، همراه با شیر یا آب، مغز گردو، مویز، کره بادام زمینی، پودر دارچین",
         "tags": [],
-        "available": true,
+        "available": false,
         "image": ""
       }
     ]
@@ -693,7 +731,7 @@ window.menuData = [
       },
       {
         "name": "لایف رژیمی",
-        "price": "120،000",
+        "price": "150،000",
         "subtitle": "",
         "tags": [],
         "available": true,
@@ -701,7 +739,7 @@ window.menuData = [
       },
       {
         "name": "لایف لیمو",
-        "price": "120،000",
+        "price": "150،000",
         "subtitle": "",
         "tags": [],
         "available": true,
@@ -709,7 +747,7 @@ window.menuData = [
       },
       {
         "name": "لایف بلوبری",
-        "price": "120،000",
+        "price": "150،000",
         "subtitle": "",
         "tags": [],
         "available": true,
@@ -717,7 +755,7 @@ window.menuData = [
       },
       {
         "name": "لایف میکس بری",
-        "price": "120،000",
+        "price": "150،000",
         "subtitle": "",
         "tags": [],
         "available": true,
@@ -725,7 +763,7 @@ window.menuData = [
       },
       {
         "name": "لایف مشکی",
-        "price": "120،000",
+        "price": "150،000",
         "subtitle": "",
         "tags": [],
         "available": true,
