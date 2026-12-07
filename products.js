@@ -1,12 +1,29 @@
 window.menuData = [
   {
+    "category": "پیشنهاد زمستانه",
+    "icon": "☕",
+    "image": "",
+    "products": []
+  },
+  {
     "category": "اسپرسوبار",
+    "icon": "☕",
     "image": "",
     "products": [
       {
         "name": "اسپرسو ویژه",
         "subtitle": "80%/20% روبوستا",
-        "price": "150،000",
+        "prices": [
+          {
+            "label": "تک",
+            "price": "100،000"
+          },
+          {
+            "label": "دبل",
+            "price": "150،000"
+          }
+        ],
+        "price": "100،000",
         "tags": [
           "فول کافئین"
         ],
@@ -93,7 +110,7 @@ window.menuData = [
         "available": true,
         "image": "images/Latteh.jpg"
       },
-            {
+      {
         "name": "(قهوه عربیکا)لاته دارچین عسل",
         "subtitle": "ترکیب گرم دارچین و عسل کوهی، قهوه روبوستا",
         "price": "350،000",
@@ -125,18 +142,18 @@ window.menuData = [
       },
       {
         "name": "کورتادو",
+        "subtitle": "نسبت مساوی اسپرسو و شیر گرم",
         "price": "240،000",
         "tags": [
           "اصیل"
         ],
         "available": true,
-        "image": "",
-        "subtitle": "نسبت مساوی اسپرسو و شیر گرم"
+        "image": ""
       },
       {
         "name": "یونانی",
-        "price": "200،000",
         "subtitle": "دم‌اوری سنتی به سبک یونانی",
+        "price": "200،000",
         "tags": [
           "کلاسیک"
         ],
@@ -145,8 +162,8 @@ window.menuData = [
       },
       {
         "name": "ترک",
-        "price": "160،000",
         "subtitle": "دم آوری با شن مخصوص",
+        "price": "160،000",
         "tags": [
           "اصیل"
         ],
@@ -157,188 +174,190 @@ window.menuData = [
   },
   {
     "category": "نوشیدنی های گرم",
+    "icon": "🫖",
     "image": "",
     "products": [
       {
         "name": "شیرپسته داغ",
+        "subtitle": "شیر، پودر پسته و زعفران",
         "price": "270،000",
         "tags": [
           "طعمی خاص"
         ],
         "available": true,
-        "image": "",
-        "subtitle": "شیر، پودر پسته و زعفران"
+        "image": ""
       },
       {
         "name": "هات چاکلت",
+        "subtitle": "شیر، پودر هات چاکلت",
         "price": "250،000",
         "tags": [
           "خوراک زمستان"
         ],
         "available": true,
-        "image": "images/HotChocalate.jpeg",
-        "subtitle": "شیر، پودر هات چاکلت"
+        "image": "images/HotChocalate.jpeg"
       },
       {
         "name": "هات چاکلت فندقی",
+        "subtitle": "شیر، پودر هات چاکلت فندقی، فندق",
         "price": "270،000",
         "tags": [
           "طعمی از دل فندق"
         ],
         "available": true,
-        "image": "images/HotChocalate.jpeg",
-        "subtitle": "شیر، پودر هات چاکلت فندقی، فندق"
+        "image": "images/HotChocalate.jpeg"
       },
-            {
+      {
         "name": "هات چاکلت نعنایی",
+        "subtitle": "شیر، پودر هات چاکلت نعنایی",
         "price": "250،000",
         "tags": [
           "طعمی از دل نعنا"
         ],
         "available": true,
-        "image": "images/HotChocalate.jpeg",
-        "subtitle": "شیر، پودر هات چاکلت نعنایی"
+        "image": "images/HotChocalate.jpeg"
       },
       {
         "name": "وایت چاکلت",
+        "subtitle": "شیر، پودر وایت چاکلت",
         "price": "250،000",
         "tags": [
           "کلاسیک"
         ],
         "available": true,
-        "image": "images/Shir.jpeg",
-        "subtitle": "شیر، پودر وایت چاکلت"
+        "image": "images/Shir.jpeg"
       },
       {
         "name": "ماسالا",
+        "subtitle": "شیر، پودر ماسالا",
         "price": "250،000",
         "tags": [
           "ادویه‌ای"
         ],
         "available": true,
-        "image": "",
-        "subtitle": "شیر، پودر ماسالا"
+        "image": ""
       },
       {
         "name": "نسکافه",
-        "price": "250،000",
-        "image": "",
         "subtitle": "شیر، پودر نسکافه",
-        "available": true,
+        "price": "250،000",
         "tags": [
           "کلاسیک"
-        ]
+        ],
+        "available": true,
+        "image": ""
       },
       {
         "name": "شیرکاکائو",
-        "price": "250،000",
-        "image": "",
         "subtitle": "شیر، پودر کاکائو، شکر",
-        "available": true,
+        "price": "250،000",
         "tags": [
           "سنتی"
-        ]
+        ],
+        "available": true,
+        "image": ""
       },
       {
         "name": "شیرعسل دارچین زعفران",
+        "subtitle": "شیر، عسل، دارچین، زعفران",
         "price": "250،000",
         "tags": [
           "آرامش‌بخش"
         ],
         "available": true,
-        "image": "images/Shir.jpeg",
-        "subtitle": "شیر، عسل، دارچین، زعفران"
+        "image": "images/Shir.jpeg"
       },
       {
         "name": "چای کرک",
+        "subtitle": "شیر، پودر کرک",
         "price": "250،000",
         "tags": [
           "ادویه‌ای سنتی"
         ],
         "available": true,
-        "image": "",
-        "subtitle": "شیر، پودر کرک"
+        "image": ""
       }
     ]
   },
   {
     "category": "نوشیدنی های سرد",
+    "icon": "🥤",
     "image": "images/ColdDrinks.jpg",
     "products": [
       {
         "name": "آیس لاته",
-        "price": "290،000",
+        "subtitle": "ترکیب کلاسیک اسپرسو، یخ",
+        "price": "300،000",
         "tags": [
           "خنک و کلاسیک"
         ],
         "available": true,
-        "image": "images/Icelatte.jpeg",
-        "subtitle": "ترکیب کلاسیک اسپرسو، یخ"
+        "image": "images/Icelatte.jpeg"
       },
       {
         "name": "آیس کارامل ماکیاتو",
-        "price": "300،000",
+        "subtitle": "شیر، اسپرسو و سیروپ کارامل، یخ",
+        "price": "320،000",
         "tags": [
           "خنک و محبوب"
         ],
         "available": true,
-        "image": "",
-        "subtitle": "شیر، اسپرسو و سیروپ کارامل، یخ"
+        "image": ""
       },
       {
         "name": "آیس موکا",
-        "price": "300،000",
+        "subtitle": "اسپرسو، شیرو سیروپ شکلات، یخ",
+        "price": "320،000",
         "tags": [
           "خنک و شکلاتی"
         ],
         "available": true,
-        "image": "",
-        "subtitle": "اسپرسو، شیرو سیروپ شکلات، یخ"
+        "image": ""
       },
       {
-        "name": "آیس آمریکانو روبوستا",
-        "price": "200،000",
+        "name": "آیس آمریکانو",
+        "subtitle": "اسپرسو به همراه یخ",
+        "prices": [
+          {
+            "label": "روبوستا",
+            "price": "230،000"
+          },
+          {
+            "label": "عربیکا",
+            "price": "250،000"
+          }
+        ],
+        "price": "230،000",
         "tags": [
           "خنک و تلخ"
         ],
         "available": true,
-        "image": "",
-        "subtitle": "اسپرسو به همراه یخ "
-      },
-      {
-        "name": "آیس آمریکانو عربیکا",
-        "price": "210،000",
-        "tags": [
-          "خنک و طعم خاص"
-        ],
-        "available": true,
-        "image": "",
-        "subtitle": "اسپرسو به همراه یخ"
+        "image": ""
       },
       {
         "name": "موهیتو",
-        "price": "300،000",
+        "subtitle": "آب سودا لیمویی، لیمو، نعنا، سیروپ موهیتو، سیروپ نعنا، یخ",
+        "price": "330،000",
         "tags": [
           "خنک و تازه"
         ],
         "available": true,
-        "image": "",
-        "subtitle": "آب سودا لیمویی، لیمو، نعنا، سیروپ موهیتو، سیروپ نعنا، یخ"
+        "image": ""
       },
       {
         "name": "اسموتی انبه",
-        "price": "300،000",
+        "subtitle": "",
+        "price": "330،000",
         "tags": [
           "خنک و تازه"
         ],
         "available": true,
-        "image": "",
-        "subtitle": ""
+        "image": ""
       },
       {
         "name": "آبجو",
-        "price": "300،000",
         "subtitle": "آبجو، یخ، لیمو همراه با ظرف مزه (چیپس، زیتون، بادام زمینی)",
+        "price": "350،000",
         "tags": [
           "کلاسیک"
         ],
@@ -347,8 +366,8 @@ window.menuData = [
       },
       {
         "name": "شربت تخم شربتی و خاکشیر",
-        "price": "120،000",
         "subtitle": "آبلیمو، خاکشیر، تخم شربتی، آب",
+        "price": "120،000",
         "tags": [
           "مخصوص گرما"
         ],
@@ -357,8 +376,8 @@ window.menuData = [
       },
       {
         "name": "شربت گل محمدی",
-        "price": "120،000",
         "subtitle": "آب همراه با تخم شربتی، شربت گل محمدی، زعفران",
+        "price": "120،000",
         "tags": [
           "مخصوص گرما"
         ],
@@ -369,12 +388,13 @@ window.menuData = [
   },
   {
     "category": "شیک ها",
+    "icon": "🍦",
     "image": "",
     "products": [
       {
         "name": "شیک توت فرنگی",
         "subtitle": "شیر، بستنی، توت فرنگی، سیروپ توت فرنگی",
-        "price": "360،000",
+        "price": "400،000",
         "tags": [
           "طعمی صورتی"
         ],
@@ -384,7 +404,7 @@ window.menuData = [
       {
         "name": "شیک بادام زمینی",
         "subtitle": "شیر، بستنی، کره بادام زمینی، بادام زمینی",
-        "price": "400،000",
+        "price": "450،000",
         "tags": [
           "کلاسیک"
         ],
@@ -393,8 +413,8 @@ window.menuData = [
       },
       {
         "name": "شیک موز شکلات",
-        "subtitle": "شیر، بستنی، موز، نوتلا، ",
-        "price": "400،000",
+        "subtitle": "شیر، بستنی، موز، نوتلا،",
+        "price": "450،000",
         "tags": [
           "طعمی شکلاتی"
         ],
@@ -403,8 +423,8 @@ window.menuData = [
       },
       {
         "name": "شیک شکلات فندقی",
-        "price": "400،000",
         "subtitle": "شیر، بستنی، نوتلا، فندق",
+        "price": "450،000",
         "tags": [
           "شکلاتی"
         ],
@@ -413,8 +433,8 @@ window.menuData = [
       },
       {
         "name": "شیک نوتلا",
-        "price": "400،000",
         "subtitle": "شیر، بستنی، نوتلا",
+        "price": "430،000",
         "tags": [
           "شکلاتی"
         ],
@@ -423,8 +443,22 @@ window.menuData = [
       },
       {
         "name": "آفوگاتو",
-        "price": "300،000",
-        "subtitle": "اسپرسو به همراه بستنی",
+        "subtitle": "اسپرسو به همراه بستنی به همراه سیروپ های متفاوت",
+        "prices": [
+          {
+            "label": "آفوگاتو ساده",
+            "price": "350،000"
+          },
+          {
+            "label": "آفوگاتو کاراملی",
+            "price": "370،000"
+          },
+          {
+            "label": "آفوگاتو شکلاتی",
+            "price": "370،000"
+          }
+        ],
+        "price": "350،000",
         "tags": [
           "تلخ شیرین"
         ],
@@ -432,95 +466,96 @@ window.menuData = [
         "image": ""
       },
       {
-        "name": "آفوگاتو کاراملی",
-        "price": "325،000",
-        "subtitle": "اسپرسو به همراه بستنی، سیروپ کارامل",
-        "tags": [
-          "طعمی خاص"
-        ],
-        "available": true,
-        "image": ""
-      },
-      {
-        "name": "آفوگاتو شکلاتی",
-        "price": "325،000",
-        "subtitle": "اسپرسو به همراه بستنی، سیروپ شکلات",
-        "tags": [
-          "شکلاتی"
-        ],
-        "available": true,
-        "image": ""
-      },
-      {
         "name": "کافه گلاسه",
-        "price": "420،000",
         "subtitle": "اسپرسو به همراه بستنی، قهوه گلد و پودر نسکافه",
+        "price": "450،000",
         "tags": [
           "طعمی خاص و کلاسیک"
         ],
         "available": true,
         "image": "images/CafeGelasse.jpeg"
+      },
+      {
+        "name": "معجون",
+        "subtitle": "گردو، پسته، کنجد، نارگیل، دارچین، عسل، شیر، خامه، موز، قهوه، بستنی سنتی، بستنی وانیلی",
+        "prices": [
+          {
+            "label": "اقتصادی",
+            "price": "400،000"
+          },
+          {
+            "label": "ویژه",
+            "price": "600،000"
+          }
+        ],
+        "price": "400،000",
+        "tags": [
+          "نوستالژی"
+        ],
+        "available": true,
+        "image": ""
       }
     ]
   },
   {
     "category": "دمنوش ها",
+    "icon": "🍵",
     "image": "",
     "products": [
       {
         "name": "دمنوش سلامتی (تقویت سیستم ایمنی بدن)",
-        "price": "250،000",
-        "image": "",
         "subtitle": "پونه + آویشن + عناب + چای کوهی + برگ سبز",
-        "available": true,
+        "price": "250،000",
         "tags": [
           "آرامش بخش"
-        ]
+        ],
+        "available": true,
+        "image": ""
       },
       {
         "name": "دمنوش آرام جان",
-        "price": "250،000",
-        "image": "",
         "subtitle": "گل گاوزبان، گل محمدی، بهارنارنج، لیمو",
-        "available": true,
+        "price": "250،000",
         "tags": [
           "آرامش بخش"
-        ]
+        ],
+        "available": true,
+        "image": ""
       },
       {
         "name": "دمنوش انرژی زا",
+        "subtitle": "سیب + هل + دارچین + زعفران + عسل",
         "price": "280،000",
         "tags": [
           "مقوی"
         ],
         "available": true,
-        "image": "",
-        "subtitle": "سیب + هل + دارچین + زعفران + عسل"
+        "image": ""
       },
       {
         "name": "دمنوش لاغری",
+        "subtitle": "چای سبز + زنجبیل + دارچین + گل محمدی",
         "price": "250،000",
         "tags": [
           "طعمی خاص و تند"
         ],
         "available": true,
-        "image": "",
-        "subtitle": "چای سبز + زنجبیل + دارچین + گل محمدی"
+        "image": ""
       },
       {
         "name": "دمنوش شب",
-        "price": "250،000",
-        "image": "",
         "subtitle": "اسطوخودوس + بابونه + به لیمو + گل محمدی",
-        "available": true,
+        "price": "250،000",
         "tags": [
           "آرامش بخش"
-        ]
+        ],
+        "available": true,
+        "image": ""
       },
       {
         "name": "چای ترش",
-        "price": "230،000",
         "subtitle": "برگ چاش ترش",
+        "price": "230،000",
         "tags": [
           "کلاسیک"
         ],
@@ -531,36 +566,41 @@ window.menuData = [
   },
   {
     "category": "چای ها",
+    "icon": "🫖",
     "image": "",
     "products": [
       {
         "name": "چای سیاه",
-        "price": "75،000",
         "subtitle": "چای دمی لاهیجان",
-        "tags": ["سنتی"],
+        "price": "75،000",
+        "tags": [
+          "سنتی"
+        ],
         "available": true,
         "image": "images/Tea.jpeg"
       },
       {
         "name": "چای سیاه با باقلوا گردویی",
-        "price": "60،000",
         "subtitle": "چای دمی لاهیجان",
+        "price": "60،000",
         "tags": [],
         "available": true,
         "image": "images/Tea.jpeg"
       },
       {
         "name": "چای هل و دارچین",
-        "price": "105،000",
         "subtitle": "چای دمی لاهیجان، دانه هل، چوب دارچین",
-        "tags": ["معطر"],
+        "price": "105،000",
+        "tags": [
+          "معطر"
+        ],
         "available": true,
         "image": "images/Tea.jpeg"
       },
       {
         "name": "چای زعفرانی",
-        "price": "175،000",
         "subtitle": "چای دمی لاهیجان، پودر زعفران",
+        "price": "175،000",
         "tags": [
           "آرامش بخش"
         ],
@@ -569,8 +609,8 @@ window.menuData = [
       },
       {
         "name": "چای زنجبیل",
-        "price": "135،000",
         "subtitle": "چای دمی لاهیجان، گیاه زنجبیل",
+        "price": "135،000",
         "tags": [
           "طعمی گرم و مقوی"
         ],
@@ -581,44 +621,45 @@ window.menuData = [
   },
   {
     "category": "باقلوا ها",
+    "icon": "🥮",
     "image": "",
     "products": [
       {
         "name": "باقلوا گردویی",
-        "price": "50،000",
         "subtitle": "",
+        "price": "50،000",
         "tags": [],
         "available": true,
         "image": "images/BGerdooBadam.jpg"
       },
       {
         "name": "باقلوا پسته ایی",
-        "price": "55،000",
         "subtitle": "",
+        "price": "55،000",
         "tags": [],
         "available": true,
         "image": "images/BPesteh1.jpg"
       },
       {
         "name": "باقلوا نسکافه نارگیل",
-        "price": "55،000",
         "subtitle": "",
+        "price": "55،000",
         "tags": [],
         "available": true,
         "image": "images/BNesNar1.jpg"
       },
       {
         "name": "باقلوا بادامی",
-        "price": "55،000",
         "subtitle": "",
+        "price": "55،000",
         "tags": [],
         "available": true,
         "image": "images/BGerdooBadam.jpg"
       },
       {
         "name": "هاویج",
-        "price": "300،000",
         "subtitle": "همراه با بستنی هم سرو می شود",
+        "price": "300،000",
         "tags": [],
         "available": true,
         "image": ""
@@ -627,68 +668,77 @@ window.menuData = [
   },
   {
     "category": "کیک ها",
+    "icon": "🍰",
     "image": "",
     "products": [
       {
         "name": "کیک اکسترا چاکلت",
-        "price": "250،000",
         "subtitle": "",
-        "tags": ["شکلات تلخ"],
+        "price": "250،000",
+        "tags": [
+          "شکلات تلخ"
+        ],
         "available": true,
         "image": "images/CakeShokolati.jpeg"
       },
       {
         "name": "کیک سنسباستین",
-        "price": "250،000",
         "subtitle": "",
+        "price": "250،000",
         "tags": [],
         "available": true,
         "image": "images/CakeShokolati.jpeg"
       },
       {
         "name": "چیزکیک نیویورکی",
-        "price": "250،000",
         "subtitle": "",
-        "tags": ["نوستالژی"],
+        "price": "250،000",
+        "tags": [
+          "نوستالژی"
+        ],
         "available": true,
         "image": "images/CakeShokolati.jpeg"
       },
       {
         "name": "کیک نوتلایی",
-        "price": "300،000",
         "subtitle": "",
-        "tags": ["نوتلا فندقی"],
+        "price": "300،000",
+        "tags": [
+          "نوتلا فندقی"
+        ],
         "available": true,
         "image": "images/NutellaFandogh.jpg"
       },
       {
         "name": "پروتئین بار ورزشی",
-        "price": "270،000",
         "subtitle": "چهارمغز یا پسته به همراه کنجد و عسل",
-        "tags": ["رژیمی"],
+        "price": "270،000",
+        "tags": [
+          "رژیمی"
+        ],
         "available": true,
         "image": "images/ProteinBarSport.jpg"
       },
       {
         "name": "تیرامیتسو",
-        "price": "300،000",
         "subtitle": "",
+        "price": "300،000",
         "tags": [],
         "available": false,
         "image": "images/Tiramisu.jpg"
       },
       {
         "name": "سه شیر",
-        "price": "300،000",
         "subtitle": "",
+        "price": "300،000",
         "tags": [],
         "available": false,
         "image": "images/Seshir.jpg"
       },
       {
         "name": "کوکی",
-        "price": "150،000",
         "subtitle": "انتخابی طعم های سیب و دارچین، پروتئینی، کره بادام زمینی، دابل چاکلت، نوتلا، گردو شکلاتی",
+        "price": "150،000",
         "tags": [],
         "available": false,
         "image": "images/Cookie.jpg"
@@ -697,28 +747,29 @@ window.menuData = [
   },
   {
     "category": "صبحانه",
+    "icon": "🥐",
     "image": "",
     "products": [
       {
         "name": "تست پنیر و گردو",
-        "price": "180،000",
         "subtitle": "نان تست، پنیر رژیمی، مغز گردو",
+        "price": "180،000",
         "tags": [],
         "available": false,
         "image": ""
       },
       {
         "name": "تست رژیمی",
-        "price": "300،000",
         "subtitle": "نان تست پروتئینی، کره بادام زمینی، موز، پودر دارچین",
+        "price": "300،000",
         "tags": [],
         "available": true,
         "image": "images/ToastRegimi.jpg"
       },
       {
         "name": "اوتمیل",
-        "price": "350،000",
         "subtitle": "جو دوسر صبحانه ای، موز، همراه با شیر یا آب، مغز گردو، مویز، کره بادام زمینی، پودر دارچین",
+        "price": "350،000",
         "tags": [],
         "available": false,
         "image": ""
@@ -727,52 +778,53 @@ window.menuData = [
   },
   {
     "category": "نوشیدنی های متفرقه",
+    "icon": "🧋",
     "image": "",
     "products": [
       {
         "name": "آب معدنی",
-        "price": "20،000",
         "subtitle": "",
+        "price": "20،000",
         "tags": [],
         "available": true,
         "image": ""
       },
       {
         "name": "لایف رژیمی",
-        "price": "150،000",
         "subtitle": "",
+        "price": "150،000",
         "tags": [],
         "available": true,
         "image": "images/Hrejimi.jpg"
       },
       {
         "name": "لایف لیمو",
-        "price": "150،000",
         "subtitle": "",
+        "price": "150،000",
         "tags": [],
         "available": true,
         "image": "images/Hlemon.jpg"
       },
       {
         "name": "لایف بلوبری",
-        "price": "150،000",
         "subtitle": "",
+        "price": "150،000",
         "tags": [],
         "available": true,
         "image": "images/hb.jpg"
       },
       {
         "name": "لایف میکس بری",
-        "price": "150،000",
         "subtitle": "",
+        "price": "150،000",
         "tags": [],
         "available": true,
         "image": "images/Hmixberry.jpg"
       },
       {
         "name": "لایف مشکی",
-        "price": "150،000",
         "subtitle": "",
+        "price": "150،000",
         "tags": [],
         "available": true,
         "image": "images/Hmeshki.jpg"
@@ -780,31 +832,21 @@ window.menuData = [
     ]
   }
 ];
-/* ===== اطلاعات کافه — فاز ۳/۴/۵ ===== */
+
+/* ===== اطلاعات کافه ===== */
 window.cafeInfo = {
-    name: "کافه متانویا",
-
-    // آدرس متنی؛ لینک و نقشه به‌صورت خودکار از همین متن ساخته می‌شود
-    address: "تهران، خیابان انقلاب، خیابان ابوریحان، نرسیده به لبافی نژاد، کافه متانویا",
-
-    // اختیاری: اگر پر شود، جای آدرس در جست‌وجوی نقشه استفاده می‌شود
-    mapQuery: "",
-
-    // اختیاری (فاز ۴): مختصات دقیق — دقت مسیریابی را به‌شدت بالا می‌برد
-    lat: null, // مثال: 32.6410
-    lng: null, // مثال: 51.6680
-    mapZoom: 16,
-
-    phone: "021-66962484",
-    instagram: "CAFFEE_METANOIA",
-    hours: "هر روز، 07:00 تا 21:00",
-    wifi: "",
-
-      // آدرس نهایی منو — مبنای ساخت کد QR (مستقل از آدرس مرورگر)
-    menuUrl: "https://metanoiacae2025-bot.github.io/MetanoiaCafe/",
-
-    // تصاویر اسلایدر (تعداد آزاد)
-    images: [
+    "name": "کافه متانویا",
+    "address": "تهران، خیابان انقلاب، خیابان ابوریحان، نرسیده به لبافی نژاد، کافه متانویا",
+    "mapQuery": "",
+    "lat": null,
+    "lng": null,
+    "mapZoom": 16,
+    "phone": "021-66962484",
+    "instagram": "CAFFEE_METANOIA",
+    "hours": "هر روز، 07:00 تا 21:00",
+    "wifi": "",
+    "menuUrl": "https://metanoiacae2025-bot.github.io/MetanoiaCafe/",
+    "images": [
         "images/Shop1.jpg",
         "images/Shop2.jpg",
         "images/Shop3.jpg",
