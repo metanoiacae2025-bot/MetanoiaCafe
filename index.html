@@ -91,7 +91,8 @@
                 const btn = document.createElement('div');
                 btn.className = `filter-btn ${activeCategory === cat ? 'active' : ''}`;
                 // دریافت آیکون از نقشه
-                const icon = filterIcons[cat] || defaultIcon;
+                const catObj = (window.menuData || []).find(g => g.category === cat) || {};
+                const icon = catObj.icon || filterIcons[cat] || defaultIcon;
                 btn.innerHTML = `<div class="filter-icon">${icon}</div><div class="filter-label">${cat}</div>`;
                 btn.onclick = () => { activeCategory = cat; updateUI(); };
                 filtersWrapper.appendChild(btn);
@@ -185,13 +186,30 @@ function buildProductCard(p, i) {
     </article>`;
 }
         
+/* زیرمجموعه‌ها: اگر محصولی فیلد sub داشته باشد، زیر عنوان همان زیرمجموعه گروه می‌شود */
+function buildCards(items) {
+    const hasSub = items.some(p => p.sub && String(p.sub).trim());
+    if (!hasSub) return items.map((p, i) => buildProductCard(p, i)).join('');
+    const order = [], groups = {};
+    items.forEach(p => {
+        const k = String(p.sub || '').trim();
+        if (!(k in groups)) { groups[k] = []; order.push(k); }
+        groups[k].push(p);
+    });
+    let n = 0;
+    return order.map(k =>
+        (k ? `<h3 class="sub-title">${escHTML(k)}</h3>` : '') +
+        groups[k].map(p => buildProductCard(p, n++)).join('')
+    ).join('');
+}
+
 /**
  * ساخت بلوک یک دسته همراه بنر (فاز ۲)
  * @param {Object} cat دسته‌بندی
  * @param {Array} items محصولات فیلترشده
  */
 function buildCategoryBlock(cat, items) {
-    const icon = (typeof iconMap !== 'undefined' && iconMap[cat.category]) || '•';
+    const icon = cat.icon || (typeof iconMap !== 'undefined' && iconMap[cat.category]) || '•';
 
     // فاز ۲ — بنر دسته‌بندی: فقط اگر image مقدار داشته باشد
     const banner = cat.image && cat.image.trim()
@@ -209,7 +227,7 @@ function buildCategoryBlock(cat, items) {
             <span class="cat-count">${toPersianDigits(items.length)}</span>
         </h2>
         <div class="products-grid">
-            ${items.map((p, i) => buildProductCard(p, i)).join('')}
+            ${buildCards(items)}
         </div>
     </section>`;
 }
@@ -665,6 +683,12 @@ function renderQRCode(attempt) {
 
         // عنوان
         if (b.name) document.title = 'منوی ' + b.name;
+
+        // نام و شعار هدر
+        const h1 = document.querySelector('header h1');
+        if (h1 && b.name) h1.textContent = b.name;
+        const slogan = document.querySelector('header p');
+        if (slogan && typeof b.slogan === 'string') slogan.textContent = b.slogan;
     }
 
     return { apply };

@@ -741,3 +741,16 @@ header p { margin: 0; opacity: 0.7; font-size: 0.95rem; font-weight: 300; }
     outline: 2px solid var(--forest);
     outline-offset: 2px;
 }
+
+
+/* ===== عنوان زیرمجموعه‌ها (ساخته‌شده توسط پنل مدیریت) ===== */
+.sub-title {
+    grid-column: 1 / -1;
+    margin: 10px 0 0;
+    padding: 0 2px 6px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--brown);
+    border-bottom: 1px dashed var(--border);
+}
+.sub-title:first-child { margin-top: 0; }

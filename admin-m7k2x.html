@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>پنل مدیریت منو</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --petrol:#14424E; --brown:#6E4530; --forest:#1E4736;
+  --bg:#EAE6DB; --card:#fff; --text:#16211F; --muted:#5F6B66; --border:#D3CEC1;
+  --danger:#B3402F; --ok:#1E7A4C; --warn:#B7791F; --soft:#F5F2EA;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,system-ui,sans-serif;font-size:15px;line-height:1.6}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:30;background:var(--petrol);color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.topbar h1{font-size:1.05rem;margin:0;font-weight:700;flex:1;min-width:160px}
+.chip{font-size:.78rem;padding:2px 10px;border-radius:20px;background:rgba(255,255,255,.18)}
+.chip.dirty{background:#F2C14E;color:#3a2a00;font-weight:700}
+.btn{border:0;border-radius:10px;padding:8px 14px;background:#fff;color:var(--petrol);font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.btn.primary{background:var(--brown);color:#fff}
+.btn.ghost{background:transparent;border:1px solid var(--border);color:var(--text)}
+.btn.danger{background:#fff;color:var(--danger);border:1px solid #e3b9b2}
+.btn.sm{padding:4px 10px;font-size:.85rem;border-radius:8px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.tabs{display:flex;gap:4px;padding:10px 12px 0;overflow-x:auto;background:var(--bg);position:sticky;top:56px;z-index:20}
+.tab{border:0;background:transparent;padding:9px 16px;border-radius:12px 12px 0 0;color:var(--muted);font-weight:500;white-space:nowrap}
+.tab.on{background:var(--card);color:var(--petrol);font-weight:700}
+.wrap{max-width:1180px;margin:0 auto;padding:0 12px 80px}
+.panel{background:var(--card);border-radius:0 0 var(--r) var(--r);padding:14px;box-shadow:0 2px 12px rgba(15,40,38,.07);min-height:300px}
+.hide{display:none!important}
+.banner{background:#FFF6DD;border:1px solid #ecd48d;border-radius:12px;padding:10px 12px;margin:10px 0;font-size:.9rem;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.banner.err{background:#FDECE9;border-color:#e3b9b2}
+label.f{display:block;font-size:.82rem;color:var(--muted);margin-bottom:3px}
+input[type=text],input[type=number],input[type=password],input[type=search],select,textarea{width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:10px;background:#fff;min-width:0}
+input:focus,select:focus,textarea:focus{outline:2px solid #7fb2c0;outline-offset:0;border-color:#7fb2c0}
+.ltr{direction:ltr;text-align:left}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sp{flex:1}
+h2.sec{font-size:1rem;margin:16px 0 8px;color:var(--petrol)}
+.hint{font-size:.8rem;color:var(--muted)}
+/* menu layout */
+.menu-wrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:14px}
+.cats{border:1px solid var(--border);border-radius:var(--r);overflow:hidden;align-self:start;background:var(--soft)}
+.cat-item{display:flex;align-items:center;gap:8px;padding:9px 10px;border-bottom:1px solid var(--border);cursor:pointer;background:#fff}
+.cat-item:last-child{border-bottom:0}
+.cat-item.on{background:#E3EEF0;box-shadow:inset -4px 0 0 var(--petrol)}
+.cat-item .ic{font-size:1.2rem;width:26px;text-align:center}
+.cat-item .nm{flex:1;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cat-item .ct{font-size:.75rem;background:var(--soft);border-radius:10px;padding:0 8px;color:var(--muted)}
+.mini{border:0;background:var(--soft);border-radius:6px;width:24px;height:24px;line-height:1;padding:0;color:var(--muted)}
+.mini:hover{background:#dfe9e6}
+.cat-edit{border:1px solid var(--border);border-radius:var(--r);padding:12px;margin-bottom:12px;background:var(--soft)}
+.cat-banner-prev{width:100%;max-width:200px;aspect-ratio:16/7;border-radius:10px;border:1px dashed var(--border);background:#fff center/cover no-repeat;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.8rem;cursor:pointer}
+.emoji-row{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.emoji-row button{border:1px solid var(--border);background:#fff;border-radius:8px;font-size:1.1rem;padding:1px 6px}
+.subs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.subchip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--border);background:#fff;border-radius:20px;padding:2px 4px 2px 10px;font-size:.85rem}
+.subchip.on{background:var(--petrol);color:#fff;border-color:var(--petrol)}
+.subchip button{border:0;background:transparent;color:inherit;opacity:.7;padding:0 4px}
+.grp{margin:14px 0 6px;font-size:.95rem;color:var(--brown);border-bottom:1px dashed var(--border);padding-bottom:4px}
+.pc{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:10px;padding:10px;border:1px solid var(--border);border-radius:var(--r);margin-bottom:8px;background:#fff}
+.pc.off{background:#F4EDEA}
+.pc.off .pc-img{opacity:.55}
+.pc-img{width:96px;height:96px;border-radius:12px;background:var(--soft) center/cover no-repeat;border:1px dashed var(--border);cursor:pointer;position:relative;overflow:hidden}
+.pc-img img{width:100%;height:100%;object-fit:cover;display:block}
+.pc-img span{position:absolute;inset:auto 0 0 0;background:rgba(0,0,0,.55);color:#fff;font-size:.7rem;text-align:center}
+.pc-fields{display:grid;gap:6px;min-width:0}
+.pc-fields .r2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+.pc-fields .r3{display:grid;grid-template-columns:130px minmax(0,1fr);gap:6px}
+.pc-side{display:flex;flex-direction:column;gap:6px;align-items:stretch;min-width:92px}
+.pc-side .row{gap:4px;flex-wrap:nowrap}
+.sw{display:flex;align-items:center;gap:6px;font-size:.82rem;cursor:pointer}
+.sw input{width:38px;height:20px;accent-color:var(--forest)}
+.prow{display:flex;gap:6px;align-items:center}
+.prow input:first-child{flex:1}
+.prow input.pv{width:120px}
+.price-in{font-weight:700;color:var(--brown)}
+details.bulk{border:1px solid var(--border);border-radius:12px;padding:8px 12px;margin:8px 0;background:var(--soft)}
+details.bulk summary{cursor:pointer;font-weight:700;color:var(--petrol)}
+.empty{padding:30px;text-align:center;color:var(--muted)}
+.img-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.img-tile{border:1px solid var(--border);border-radius:12px;padding:6px;background:#fff}
+.img-tile .th{aspect-ratio:4/3;border-radius:8px;background:var(--soft) center/cover no-repeat}
+.log{background:#101c1b;color:#cfe;border-radius:12px;padding:10px;font-size:.82rem;max-height:240px;overflow:auto;white-space:pre-wrap;direction:rtl}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(10,20,20,.55);z-index:100;display:flex;align-items:center;justify-content:center;padding:12px}
+.modal .box{background:#fff;border-radius:16px;max-width:760px;width:100%;max-height:90vh;display:flex;flex-direction:column;overflow:hidden}
+.modal header{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--border)}
+.modal header h3{margin:0;flex:1;font-size:1rem}
+.modal .body{padding:12px 14px;overflow:auto}
+.pick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:10px}
+.pick-grid .it{aspect-ratio:1;border-radius:10px;border:2px solid transparent;background:var(--soft) center/cover no-repeat;cursor:pointer}
+.pick-grid .it:hover{border-color:var(--petrol)}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#16211F;color:#fff;padding:9px 16px;border-radius:12px;z-index:200;opacity:0;pointer-events:none;transition:opacity .25s;max-width:92vw;text-align:center}
+#toast.show{opacity:1}
+.guide li{margin-bottom:6px}
+.guide code,.mono{direction:ltr;unicode-bidi:embed;background:#eef2f1;border-radius:6px;padding:0 6px;font-family:Consolas,monospace;font-size:.85em}
+@media (max-width:820px){
+  .menu-wrap{grid-template-columns:1fr}
+  .cats{display:flex;overflow-x:auto;border-radius:12px}
+  .cat-item{border-bottom:0;border-left:1px solid var(--border);flex:0 0 auto}
+  .cat-item.on{box-shadow:inset 0 -4px 0 var(--petrol)}
+  .cat-item .mv{display:none}
+  .grid3{grid-template-columns:1fr 1fr}
+  .tabs{top:98px}
+}
+@media (max-width:560px){
+  .pc{grid-template-columns:78px minmax(0,1fr)}
+  .pc-img{width:78px;height:78px}
+  .pc-side{grid-column:1 / -1;flex-direction:row;flex-wrap:wrap;align-items:center}
+  .pc-fields .r2,.pc-fields .r3,.grid2,.grid3{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <h1>⚙️ پنل مدیریت منو <span id="brandName" class="hint" style="color:#cfe"></span></h1>
+  <span id="status" class="chip">بدون تغییر</span>
+  <button class="btn sm" onclick="openIndex()">👁 مشاهدهٔ منو</button>
+  <button class="btn primary" onclick="goTab('publish')">🚀 انتشار تغییرات</button>
+</div>
+
+<div class="tabs" id="tabs">
+  <button class="tab on" data-t="menu">🍽 منو و محصولات</button>
+  <button class="tab" data-t="info">📍 اطلاعات کافه</button>
+  <button class="tab" data-t="brand">🏷 برند و لوگو</button>
+  <button class="tab" data-t="publish">🚀 انتشار</button>
+  <button class="tab" data-t="guide">📖 راهنما</button>
+</div>
+
+<div class="wrap">
+  <div id="banners"></div>
+  <div class="panel">
+
+    <!-- ===== منو ===== -->
+    <section id="t-menu">
+      <div class="menu-wrap">
+        <div>
+          <div class="cats" id="catList"></div>
+          <button class="btn ghost sm" style="margin-top:8px;width:100%" onclick="addCat()">＋ دستهٔ جدید</button>
+        </div>
+        <div>
+          <div class="cat-edit" id="catEdit"></div>
+          <div class="row" style="margin-bottom:6px">
+            <input type="search" id="q" placeholder="🔍 جستجو در محصولات این دسته..." oninput="renderProducts()" style="flex:1;min-width:180px">
+            <button class="btn primary" onclick="addProduct()">＋ محصول جدید</button>
+          </div>
+          <div class="subs" id="subBar"></div>
+          <details class="bulk">
+            <summary>💰 تغییر گروهی قیمت</summary>
+            <div class="grid3" style="margin-top:8px">
+              <div><label class="f">نوع تغییر</label>
+                <select id="bkMode"><option value="pct">درصدی</option><option value="amt">مبلغ ثابت (تومان)</option></select></div>
+              <div><label class="f">مقدار (منفی = کاهش)</label>
+                <input type="text" id="bkVal" class="ltr" placeholder="مثلاً 10 یا 20000"></div>
+              <div><label class="f">گرد کردن به</label>
+                <select id="bkRound"><option value="1000">نزدیک‌ترین ۱٬۰۰۰</option><option value="5000">نزدیک‌ترین ۵٬۰۰۰</option><option value="10000">نزدیک‌ترین ۱۰٬۰۰۰</option><option value="0">بدون گرد کردن</option></select></div>
+            </div>
+            <div class="row" style="margin-top:8px">
+              <button class="btn ghost sm" onclick="bulkPrice('cat')">اعمال روی همین دسته</button>
+              <button class="btn ghost sm" onclick="bulkPrice('all')">اعمال روی کل منو</button>
+            </div>
+          </details>
+          <div id="plist"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== اطلاعات ===== -->
+    <section id="t-info" class="hide">
+      <div class="grid2">
+        <div><label class="f">نام کافه (عنوان بخش اطلاعات)</label><input type="text" data-k="name"></div>
+        <div><label class="f">ساعات کاری</label><input type="text" data-k="hours"></div>
+        <div><label class="f">تلفن</label><input type="text" data-k="phone" class="ltr"></div>
+        <div><label class="f">اینستاگرام (بدون @)</label><input type="text" data-k="instagram" class="ltr"></div>
+        <div><label class="f">رمز وای‌فای (اختیاری)</label><input type="text" data-k="wifi" class="ltr"></div>
+        <div><label class="f">آدرس نهایی منو (مبنای QR)</label><input type="text" data-k="menuUrl" class="ltr"></div>
+      </div>
+      <div style="margin-top:10px"><label class="f">آدرس</label><textarea rows="2" data-k="address"></textarea></div>
+      <h2 class="sec">نقشه</h2>
+      <div class="grid3">
+        <div><label class="f">عرض جغرافیایی (lat)</label><input type="text" data-k="lat" class="ltr" placeholder="35.7000"></div>
+        <div><label class="f">طول جغرافیایی (lng)</label><input type="text" data-k="lng" class="ltr" placeholder="51.4000"></div>
+        <div><label class="f">زوم نقشه</label><input type="number" data-k="mapZoom" class="ltr" min="3" max="20"></div>
+      </div>
+      <div style="margin-top:10px"><label class="f">عبارت جست‌وجوی نقشه (اختیاری؛ خالی = از آدرس استفاده می‌شود)</label><input type="text" data-k="mapQuery"></div>
+      <h2 class="sec">تصاویر اسلایدر کافه</h2>
+      <div class="img-list" id="sliderList"></div>
+      <button class="btn ghost sm" style="margin-top:8px" onclick="addSlide()">＋ افزودن تصویر</button>
+    </section>
+
+    <!-- ===== برند ===== -->
+    <section id="t-brand" class="hide">
+      <div class="grid2">
+        <div><label class="f">نام کافه (عنوان بالای منو)</label><input type="text" data-b="name"></div>
+        <div><label class="f">نام کوتاه (نصب روی گوشی)</label><input type="text" data-b="shortName"></div>
+        <div style="grid-column:1/-1"><label class="f">شعار زیر نام</label><input type="text" data-b="slogan"></div>
+        <div><label class="f">رنگ تم مرورگر</label><input type="text" data-b="themeColor" class="ltr" placeholder="#1E1E1E"></div>
+        <div><label class="f">رنگ پس‌زمینه برنامه</label><input type="text" data-b="backgroundColor" class="ltr" placeholder="#F7F4EF"></div>
+        <div><label class="f">متن جایگزین لوگو (alt)</label><input type="text" data-b="logoAlt"></div>
+        <div class="row"><div style="flex:1"><label class="f">عرض لوگو</label><input type="number" data-b="logoWidth" class="ltr"></div>
+        <div style="flex:1"><label class="f">ارتفاع لوگو</label><input type="number" data-b="logoHeight" class="ltr"></div></div>
+      </div>
+      <h2 class="sec">لوگو و آیکون‌ها</h2>
+      <div class="img-list" id="brandImgs"></div>
+      <p class="hint">لوگو در بالای منو نمایش داده می‌شود. فاوآیکون و آیکون iOS اگر خالی باشند از همان لوگو استفاده می‌شوند.</p>
+    </section>
+
+    <!-- ===== انتشار ===== -->
+    <section id="t-publish" class="hide">
+      <div class="grid2">
+        <div><label class="f">مخزن GitHub (نام‌کاربری/نام‌مخزن)</label><input type="text" id="cfgRepo" class="ltr" placeholder="metanoiacae2025-bot/MetanoiaCafe"></div>
+        <div><label class="f">توکن دسترسی (Fine-grained Token)</label><input type="password" id="cfgToken" class="ltr" placeholder="github_pat_..." autocomplete="off"></div>
+      </div>
+      <div class="row" style="margin:10px 0">
+        <button class="btn ghost sm" onclick="saveCfg(true)">💾 ذخیرهٔ تنظیمات و اتصال</button>
+        <button class="btn danger sm" onclick="forgetToken()">حذف توکن از این مرورگر</button>
+        <span class="hint" id="cfgState"></span>
+      </div>
+      <p class="hint">توکن فقط در همین مرورگر ذخیره می‌شود. روی دستگاه‌های شخصی استفاده کنید. راهنمای ساخت توکن در تب «راهنما» است.</p>
+      <h2 class="sec">وضعیت تغییرات</h2>
+      <div id="pubSummary" class="hint"></div>
+      <div class="row" style="margin:12px 0">
+        <button class="btn primary" id="pubBtn" onclick="publish()">🚀 انتشار روی سایت</button>
+        <button class="btn ghost" onclick="downloadZip()">⬇️ دانلود فایل‌ها (ZIP)</button>
+        <button class="btn ghost" onclick="revertAll()">↩️ لغو تغییرات و بارگذاری مجدد</button>
+      </div>
+      <div class="log hide" id="log"></div>
+    </section>
+
+    <!-- ===== راهنما ===== -->
+    <section id="t-guide" class="hide guide">
+      <h2 class="sec">روش کار</h2>
+      <ol>
+        <li>در تب‌های «منو»، «اطلاعات کافه» و «برند» تغییرات را انجام دهید. نشان بالای صفحه «تغییرات ذخیره‌نشده» را نشان می‌دهد و پیش‌نویس هم خودکار در مرورگر نگه‌داری می‌شود.</li>
+        <li>به تب «انتشار» بروید و روی «انتشار روی سایت» بزنید. فایل‌های <span class="mono">products.js</span> و <span class="mono">brand.js</span> و تصاویر جدید مستقیم در GitHub ثبت می‌شوند.</li>
+        <li>حدود ۱ تا ۲ دقیقه بعد GitHub Pages سایت را به‌روز می‌کند. صفحهٔ منو را یک یا دو بار رفرش کنید.</li>
+      </ol>
+      <h2 class="sec">ساخت توکن GitHub (یک‌بار)</h2>
+      <ol>
+        <li>در GitHub: Settings ← Developer settings ← Personal access tokens ← Fine-grained tokens ← Generate new token</li>
+        <li>Repository access: فقط <b>Only select repositories</b> و مخزن منو را انتخاب کنید.</li>
+        <li>Permissions ← Repository permissions ← <b>Contents: Read and write</b></li>
+        <li>مدت انقضا (Expiration) بگذارید. متن توکن را در تب «انتشار» بچسبانید.</li>
+      </ol>
+      <h2 class="sec">بدون توکن</h2>
+      <p>می‌توانید همه‌چیز را ویرایش کنید، سپس «دانلود فایل‌ها (ZIP)» را بزنید و محتویات را دستی در GitHub آپلود کنید (Add file ← Upload files).</p>
+      <h2 class="sec">نکته‌ها</h2>
+      <ul>
+        <li>محصولات ناموجود در منوی مشتری آخرِ همان دسته نمایش داده می‌شوند.</li>
+        <li>زیرمجموعه‌ها: در هر محصول نام زیرمجموعه را بنویسید؛ محصولاتِ هم‌نام زیر یک عنوان گروه می‌شوند.</li>
+        <li>تصاویر هنگام انتخاب خودکار کوچک و بهینه می‌شوند.</li>
+        <li>این صفحه در منو لینک نشده و برای موتورهای جست‌وجو noindex است. نام فایل را می‌توانید عوض کنید.</li>
+      </ul>
+    </section>
+
+  </div>
+</div>
+
+<!-- ===== انتخابگر تصویر ===== -->
+<div class="modal hide" id="picker">
+  <div class="box">
+    <header><h3>انتخاب تصویر</h3><button class="btn ghost sm" onclick="closePicker()">✕ بستن</button></header>
+    <div class="body">
+      <div class="row">
+        <button class="btn primary" onclick="document.getElementById('fileIn').click()">📤 آپلود از گوشی/کامپیوتر</button>
+        <button class="btn ghost" onclick="pickDone('')">بدون تصویر</button>
+        <input type="file" id="fileIn" accept="image/*" class="hide">
+      </div>
+      <div style="margin-top:10px"><label class="f">یا مسیر/آدرس تصویر را بنویسید</label>
+        <div class="row"><input type="text" id="pickPath" class="ltr" placeholder="images/name.jpg" style="flex:1"><button class="btn ghost sm" onclick="pickDone(document.getElementById('pickPath').value.trim())">تأیید</button></div></div>
+      <h2 class="sec">تصاویر موجود</h2>
+      <div class="pick-grid" id="pickGrid"></div>
+    </div>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script>
+/* ===================== ثابت‌ها و ابزارها ===================== */
+const DEFAULT_REPO = 'metanoiacae2025-bot/MetanoiaCafe';
+const KNOWN_ICONS = {"اسپرسوبار":"☕","نوشیدنی های گرم":"🫖","نوشیدنی های سرد":"🥤","شیک ها":"🍦","دمنوش ها":"🍵","چای ها":"🫖","باقلوا ها":"🥮","کیک ها":"🍰","صبحانه":"🥐","نوشیدنی های متفرقه":"🧋"};
+const EMOJIS = ['☕','🫖','🥤','🍦','🍵','🥮','🍰','🥐','🧋','🍕','🍔','🥗','🍝','🥪','🍩','🧁','🍫','🥛','🍹','🧃','🍪','🥞','🍳','🥙','🍓','🍋','🍯','📦'];
+const $ = s => document.querySelector(s);
+const esc = v => String(v == null ? '' : v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+const fa2en = s => String(s == null ? '' : s).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+const digits = s => fa2en(s).replace(/\D/g,'');
+const fmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'،');
+const normalize = s => String(s||'').replace(/ي/g,'ی').replace(/ك/g,'ک').toLowerCase();
+const clone = o => JSON.parse(JSON.stringify(o));
+function toast(msg, ms){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('show'), ms||2400); }
+function toB64(str){ const b=new TextEncoder().encode(str); let s=''; b.forEach(x=>s+=String.fromCharCode(x)); return btoa(s); }
+function fromB64(b64){ const bin=atob(b64.replace(/\s/g,'')); return new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0))); }
+function imgSrc(p){ return pending[p] ? pending[p].dataUrl : (p || ''); }
+
+/* ===================== وضعیت ===================== */
+let S = { menu:[], info:{}, brand:{} };
+let manifest = null;
+let ORIG = '';
+let pending = {};          // path -> {dataUrl, mime}
+let curCat = 0, curSub = null;
+let cfg = { repo: DEFAULT_REPO, token: '' };
+let repoImages = null;
+
+const snapshot = () => JSON.stringify({menu:S.menu, info:S.info, brand:S.brand});
+const isDirty = () => snapshot() !== ORIG || Object.keys(usedPending()).length > 0;
+function usedPending(){
+  const used = new Set(allImagePaths());
+  const r = {}; Object.keys(pending).forEach(p => { if (used.has(p)) r[p] = pending[p]; });
+  return r;
+}
+function allImagePaths(){
+  const s = new Set();
+  S.menu.forEach(c => { if (c.image) s.add(c.image); (c.products||[]).forEach(p => p.image && s.add(p.image)); });
+  (S.info.images||[]).forEach(p => p && s.add(p));
+  ['logo','favicon','appleTouchIcon'].forEach(k => S.brand[k] && s.add(S.brand[k]));
+  return [...s];
+}
+let saveT;
+function changed(){
+  updateStatus();
+  clearTimeout(saveT);
+  saveT = setTimeout(saveDraft, 600);
+}
+function updateStatus(){
+  const d = isDirty(), el = $('#status');
+  el.textContent = d ? 'تغییرات ذخیره‌نشده' : 'بدون تغییر';
+  el.className = 'chip' + (d ? ' dirty' : '');
+  renderPubSummary();
+}
+window.addEventListener('beforeunload', e => { if (isDirty()) { e.preventDefault(); e.returnValue = ''; } });
+
+/* ===================== پیش‌نویس ===================== */
+function saveDraft(){
+  try {
+    if (!isDirty()) { localStorage.removeItem('mx_draft'); return; }
+    const d = { ts: Date.now(), state: JSON.parse(snapshot()), pending: usedPending() };
+    localStorage.setItem('mx_draft', JSON.stringify(d));
+  } catch (e) {
+    try { localStorage.setItem('mx_draft', JSON.stringify({ ts: Date.now(), state: JSON.parse(snapshot()), pending: {} })); } catch(_){}
+  }
+}
+function offerDraft(){
+  let d; try { d = JSON.parse(localStorage.getItem('mx_draft') || 'null'); } catch(_) {}
+  if (!d || JSON.stringify(d.state) === ORIG) return;
+  const b = document.createElement('div');
+  b.className = 'banner';
+  b.innerHTML = '<span>📝 یک پیش‌نویس ذخیره‌نشده از ' + esc(new Date(d.ts).toLocaleString('fa-IR')) + ' پیدا شد.</span><button class="btn sm primary" id="drOk">بازیابی</button><button class="btn sm ghost" id="drNo">حذف پیش‌نویس</button>';
+  $('#banners').appendChild(b);
+  b.querySelector('#drOk').onclick = () => { S = d.state; pending = d.pending || {}; curCat = 0; curSub = null; renderAll(); updateStatus(); b.remove(); toast('پیش‌نویس بازیابی شد'); };
+  b.querySelector('#drNo').onclick = () => { localStorage.removeItem('mx_draft'); b.remove(); };
+}
+
+/* ===================== بارگذاری داده ===================== */
+function evalData(code){ const w = {}; new Function('window', code)(w); return w; }
+function normalizeState(w){
+  const menu = clone(w.menuData || []);
+  menu.forEach(c => {
+    c.category = c.category || '';
+    c.image = c.image || '';
+    if (!c.icon && KNOWN_ICONS[c.category]) c.icon = KNOWN_ICONS[c.category];
+    c.icon = c.icon || '';
+    c.products = (c.products || []).map(p => {
+      const q = { name: p.name || '', subtitle: p.subtitle || '', sub: p.sub || '', price: p.price || '', tags: Array.isArray(p.tags) ? p.tags : [], available: p.available !== false, image: p.image || '' };
+      if (Array.isArray(p.prices) && p.prices.length) q.prices = p.prices.map(x => ({label: x.label || '', price: x.price || ''}));
+      return q;
+    });
+  });
+  const info = Object.assign({ name:'', address:'', mapQuery:'', lat:null, lng:null, mapZoom:16, phone:'', instagram:'', hours:'', wifi:'', menuUrl:'', images:[] }, clone(w.cafeInfo || {}));
+  info.images = Array.isArray(info.images) ? info.images : [];
+  const brand = Object.assign({ logo:'', logoAlt:'', logoWidth:64, logoHeight:64, favicon:'', appleTouchIcon:'', name:'', shortName:'', slogan:'', themeColor:'', backgroundColor:'' }, clone(w.cafeBrand || {}));
+  return { menu, info, brand };
+}
+async function ghFile(path){
+  const r = await gh('/contents/' + path);
+  return { text: fromB64(r.content), sha: r.sha };
+}
+async function fetchText(url){
+  const r = await fetch(url + (url.includes('?') ? '&' : '?') + 'v=' + Date.now(), { cache: 'no-store' });
+  if (!r.ok) throw new Error(url + ' → ' + r.status);
+  return r.text();
+}
+async function loadAll(){
+  let source = '';
+  let pj, bj, mj = null;
+  if (cfg.token) {
+    try {
+      const [a, b] = await Promise.all([ghFile('products.js'), ghFile('brand.js')]);
+      pj = a.text; bj = b.text; source = 'github';
+      try { mj = (await ghFile('manifest.json')).text; } catch(_) {}
+    } catch (e) { toast('خواندن از GitHub ممکن نشد؛ از نسخهٔ سایت خوانده می‌شود'); }
+  }
+  if (!pj) {
+    try {
+      [pj, bj] = await Promise.all([fetchText('products.js'), fetchText('brand.js')]);
+      try { mj = await fetchText('manifest.json'); } catch(_) {}
+      source = 'site';
+    } catch (e) {
+      $('#banners').innerHTML = '<div class="banner err">❌ فایل‌های products.js و brand.js خوانده نشد. این صفحه باید کنار index.html روی سایت (یا یک وب‌سرور) باز شود، نه مستقیم از روی فایل. ' + esc(e.message) + '</div>';
+      return;
+    }
+  }
+  const w = Object.assign(evalData(pj), evalData(bj));
+  S = normalizeState(w);
+  try { manifest = mj ? JSON.parse(mj) : null; } catch(_) { manifest = null; }
+  ORIG = snapshot();
+  curCat = 0; curSub = null; pending = {};
+  if (source === 'site' && !cfg.token) {
+    const b = document.createElement('div'); b.className = 'banner';
+    b.innerHTML = '⚠️ توکن GitHub وارد نشده؛ داده از نسخهٔ منتشرشدهٔ سایت خوانده شد. برای انتشار مستقیم، در تب «انتشار» توکن را وارد کنید.';
+    $('#banners').appendChild(b);
+  } else if (source === 'site') {
+    const b = document.createElement('div'); b.className = 'banner';
+    b.innerHTML = '⚠️ داده از نسخهٔ سایت خوانده شد (ممکن است چند دقیقه از آخرین انتشار عقب باشد).';
+    $('#banners').appendChild(b);
+  }
+  renderAll(); updateStatus(); offerDraft();
+}
+function revertAll(){
+  if (isDirty() && !confirm('همهٔ تغییرات ذخیره‌نشده حذف و داده از نو بارگذاری شود؟')) return;
+  localStorage.removeItem('mx_draft'); $('#banners').innerHTML = ''; loadAll();
+}
+
+/* ===================== GitHub API ===================== */
+async function gh(path, opts){
+  opts = opts || {};
+  if (!cfg.token) throw new Error('توکن وارد نشده است');
+  const r = await fetch('https://api.github.com/repos/' + cfg.repo + path, Object.assign({}, opts, {
+    headers: Object.assign({ 'Authorization':'Bearer ' + cfg.token, 'Accept':'application/vnd.github+json', 'X-GitHub-Api-Version':'2022-11-28' }, opts.headers || {})
+  }));
+  let data = null; try { data = await r.json(); } catch(_) {}
+  if (!r.ok) {
+    const err = new Error(r.status === 401 ? 'توکن نامعتبر یا منقضی است' : r.status === 403 ? 'دسترسی کافی نیست (Contents: Read and write لازم است)' : r.status === 404 ? 'مخزن یا فایل پیدا نشد (نام مخزن/دسترسی توکن را بررسی کنید)' : ((data && data.message) || ('خطا ' + r.status)));
+    err.status = r.status; throw err;
+  }
+  return data;
+}
+async function putFile(path, contentB64, message){
+  const body = { message, content: contentB64 };
+  try { const cur = await gh('/contents/' + path); body.sha = cur.sha; } catch (e) { if (e.status !== 404) throw e; }
+  return gh('/contents/' + path, { method:'PUT', body: JSON.stringify(body) });
+}
+function loadCfg(){
+  try { const c = JSON.parse(localStorage.getItem('mx_cfg') || 'null'); if (c) cfg = Object.assign(cfg, c); } catch(_) {}
+  $('#cfgRepo').value = cfg.repo; $('#cfgToken').value = cfg.token;
+  $('#cfgState').textContent = cfg.token ? '✔ توکن ذخیره شده' : 'توکن وارد نشده';
+}
+async function saveCfg(test){
+  cfg.repo = $('#cfgRepo').value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\/$/,'');
+  cfg.token = $('#cfgToken').value.trim();
+  localStorage.setItem('mx_cfg', JSON.stringify(cfg));
+  $('#cfgState').textContent = cfg.token ? '✔ ذخیره شد' : 'توکن وارد نشده';
+  repoImages = null;
+  if (test && cfg.token) {
+    try {
+      const r = await gh('');
+      if (r.permissions && !r.permissions.push) throw new Error('توکن اجازهٔ نوشتن ندارد');
+      toast('اتصال موفق ✔ — ' + r.full_name);
+      $('#cfgState').textContent = '✔ متصل به ' + r.full_name;
+      if (!isDirty()) { $('#banners').innerHTML=''; loadAll(); }
+    } catch (e) { $('#cfgState').textContent = '❌ ' + e.message; toast('❌ ' + e.message, 4000); }
+  }
+}
+function forgetToken(){ cfg.token = ''; $('#cfgToken').value = ''; localStorage.setItem('mx_cfg', JSON.stringify(cfg)); $('#cfgState').textContent = 'توکن حذف شد'; }
+
+/* ===================== تولید فایل‌ها ===================== */
+function cleanMenu(){
+  return S.menu.map(c => {
+    const o = { category: c.category.trim() };
+    if (c.icon) o.icon = c.icon;
+    o.image = c.image || '';
+    o.products = c.products.map(p => {
+      const q = { name: p.name.trim(), subtitle: (p.subtitle || '').trim() };
+      if (p.sub && p.sub.trim()) q.sub = p.sub.trim();
+      const multi = Array.isArray(p.prices) && p.prices.filter(x => digits(x.price)).length;
+      if (multi) {
+        q.prices = p.prices.filter(x => digits(x.price)).map(x => ({ label: (x.label||'').trim(), price: fmt(digits(x.price)) }));
+        q.price = q.prices[0].price;
+      } else q.price = p.price ? fmt(digits(p.price)) : '';
+      q.tags = (p.tags || []).map(t => t.trim()).filter(Boolean);
+      q.available = p.available !== false;
+      q.image = p.image || '';
+      return q;
+    });
+    return o;
+  });
+}
+function cleanInfo(){
+  const i = clone(S.info);
+  const num = v => { const n = parseFloat(fa2en(v)); return Number.isFinite(n) ? n : null; };
+  i.lat = num(i.lat); i.lng = num(i.lng);
+  i.mapZoom = parseInt(fa2en(i.mapZoom)) || 16;
+  i.instagram = String(i.instagram || '').replace(/^@/, '');
+  i.images = (i.images || []).filter(Boolean);
+  return i;
+}
+function cleanBrand(){
+  const b = clone(S.brand);
+  b.logoWidth = parseInt(b.logoWidth) || 64; b.logoHeight = parseInt(b.logoHeight) || 64;
+  return b;
+}
+function genProducts(){
+  return 'window.menuData = ' + JSON.stringify(cleanMenu(), null, 2) + ';\n\n/* ===== اطلاعات کافه ===== */\nwindow.cafeInfo = ' + JSON.stringify(cleanInfo(), null, 4) + ';\n';
+}
+function genBrand(){
+  return '/* =====================================================\n   brand.js — تنظیمات لوگو و برند کافه\n   (این فایل توسط پنل مدیریت تولید می‌شود)\n   ===================================================== */\nwindow.cafeBrand = ' + JSON.stringify(cleanBrand(), null, 4) + ';\n';
+}
+function genManifest(){
+  if (!manifest) return null;
+  const m = clone(manifest), b = cleanBrand();
+  if (b.name) m.name = b.name;
+  if (b.shortName) m.short_name = b.shortName;
+  if (b.themeColor) m.theme_color = b.themeColor;
+  if (b.backgroundColor) m.background_color = b.backgroundColor;
+  return JSON.stringify(m, null, 2);
+}
+
+/* ===================== اعتبارسنجی ===================== */
+function validate(){
+  const errs = [], names = new Set();
+  S.menu.forEach((c, ci) => {
+    const n = c.category.trim();
+    if (!n) errs.push('دستهٔ شمارهٔ ' + (ci+1) + ' نام ندارد.');
+    else if (names.has(n)) errs.push('نام دستهٔ «' + n + '» تکراری است.');
+    names.add(n);
+    c.products.forEach((p, pi) => {
+      if (!p.name.trim()) errs.push('در دستهٔ «' + n + '» محصول شمارهٔ ' + (pi+1) + ' نام ندارد.');
+    });
+  });
+  return errs;
+}
+
+/* ===================== انتشار ===================== */
+function logLine(t){ const l = $('#log'); l.classList.remove('hide'); l.textContent += t + '\n'; l.scrollTop = l.scrollHeight; }
+function renderPubSummary(){
+  const n = Object.keys(usedPending()).length;
+  $('#pubSummary').textContent = isDirty()
+    ? 'تغییرات ذخیره‌نشده دارید' + (n ? ' — ' + n + ' تصویر جدید برای آپلود' : '') + '.'
+    : 'تغییری برای انتشار وجود ندارد.';
+}
+async function publish(){
+  const errs = validate();
+  if (errs.length) { alert('ابتدا این موارد را اصلاح کنید:\n\n' + errs.join('\n')); return; }
+  if (!cfg.token) { alert('برای انتشار مستقیم، توکن GitHub را وارد کنید (تب راهنما توضیح داده است) یا از «دانلود فایل‌ها» استفاده کنید.'); return; }
+  if (!confirm('تغییرات روی سایت منتشر شود؟')) return;
+  const btn = $('#pubBtn'); btn.disabled = true; $('#log').textContent = '';
+  try {
+    const imgs = usedPending();
+    for (const [path, im] of Object.entries(imgs)) {
+      logLine('⏳ آپلود تصویر ' + path);
+      await putFile(path, im.dataUrl.split(',')[1], 'admin: add image ' + path);
+      logLine('✔ ' + path);
+    }
+    logLine('⏳ ثبت products.js');
+    await putFile('products.js', toB64(genProducts()), 'admin: update menu');
+    logLine('✔ products.js');
+    logLine('⏳ ثبت brand.js');
+    await putFile('brand.js', toB64(genBrand()), 'admin: update brand');
+    logLine('✔ brand.js');
+    const mf = genManifest();
+    if (mf && mf !== JSON.stringify(manifest, null, 2)) {
+      logLine('⏳ ثبت manifest.json');
+      await putFile('manifest.json', toB64(mf), 'admin: update manifest');
+      logLine('✔ manifest.json');
+      manifest = JSON.parse(mf);
+    }
+    S.menu = normalizeState({ menuData: cleanMenu(), cafeInfo: cleanInfo(), cafeBrand: cleanBrand() }).menu;
+    ORIG = snapshot(); pending = {}; repoImages = null;
+    localStorage.removeItem('mx_draft');
+    updateStatus(); renderAll();
+    logLine('\n🎉 انجام شد. حدود ۱ تا ۲ دقیقه بعد GitHub Pages سایت را به‌روز می‌کند؛ سپس صفحهٔ منو را رفرش کنید.');
+    toast('منتشر شد ✔', 3500);
+  } catch (e) {
+    logLine('❌ ' + e.message);
+    toast('❌ ' + e.message, 4500);
+  } finally { btn.disabled = false; }
+}
+async function downloadZip(){
+  const errs = validate();
+  if (errs.length) { alert('ابتدا این موارد را اصلاح کنید:\n\n' + errs.join('\n')); return; }
+  const files = [['products.js', genProducts()], ['brand.js', genBrand()]];
+  const mf = genManifest(); if (mf) files.push(['manifest.json', mf]);
+  const imgs = usedPending();
+  try {
+    if (!window.JSZip) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+    const z = new JSZip();
+    files.forEach(([n, t]) => z.file(n, t));
+    Object.entries(imgs).forEach(([p, im]) => z.file(p, im.dataUrl.split(',')[1], { base64: true }));
+    const blob = await z.generateAsync({ type: 'blob' });
+    dl(blob, 'menu-update.zip');
+    toast('فایل ZIP آماده شد. محتویات را در GitHub آپلود کنید.', 3500);
+  } catch (e) {
+    files.forEach(([n, t]) => dl(new Blob([t], { type:'text/javascript' }), n));
+    Object.entries(imgs).forEach(([p, im]) => { const a = document.createElement('a'); a.href = im.dataUrl; a.download = p.split('/').pop(); a.click(); });
+    toast('ZIP ساخته نشد؛ فایل‌ها جداگانه دانلود شدند.', 4000);
+  }
+}
+function dl(blob, name){ const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }
+
+/* ===================== تصاویر ===================== */
+function loadImage(src){ return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; }); }
+async function processFile(file, ctx){
+  const tag = (ctx === 'logo' ? 'logo' : ctx === 'slider' ? 'shop' : ctx === 'banner' ? 'banner' : 'item') + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+  if (file.type === 'image/svg+xml') {
+    const dataUrl = await new Promise(r => { const f = new FileReader(); f.onload = () => r(f.result); f.readAsDataURL(file); });
+    const path = 'images/' + tag + '.svg'; pending[path] = { dataUrl, mime: 'image/svg+xml' }; return path;
+  }
+  const url = URL.createObjectURL(file);
+  const img = await loadImage(url);
+  const max = ctx === 'logo' ? 512 : (ctx === 'slider' || ctx === 'banner') ? 1400 : 900;
+  const k = Math.min(1, max / Math.max(img.width, img.height));
+  const w = Math.round(img.width * k), h = Math.round(img.height * k);
+  const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+  const g = cv.getContext('2d');
+  const png = ctx === 'logo';
+  if (!png) { g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); }
+  g.drawImage(img, 0, 0, w, h);
+  URL.revokeObjectURL(url);
+  const mime = png ? 'image/png' : 'image/jpeg';
+  const dataUrl = cv.toDataURL(mime, 0.85);
+  const path = 'images/' + tag + (png ? '.png' : '.jpg');
+  pending[path] = { dataUrl, mime };
+  return path;
+}
+let pickCb = null, pickCtx = 'item';
+async function openPicker(ctx, cb){
+  pickCb = cb; pickCtx = ctx;
+  $('#pickPath').value = '';
+  $('#picker').classList.remove('hide');
+  renderPickGrid();
+  if (cfg.token && repoImages === null) {
+    try { const list = await gh('/contents/images'); repoImages = list.filter(x => x.type === 'file' && /\.(jpe?g|png|webp|gif|svg)$/i.test(x.name)).map(x => 'images/' + x.name); }
+    catch (_) { repoImages = []; }
+    renderPickGrid();
+  }
+}
+function renderPickGrid(){
+  const set = new Set([...(repoImages || []), ...allImagePaths(), ...Object.keys(pending)]);
+  $('#pickGrid').innerHTML = [...set].sort().map(p => '<div class="it" title="' + esc(p) + '" data-p="' + esc(p) + '" style="background-image:url(\'' + esc(imgSrc(p)).replace(/'/g, '%27') + '\')"></div>').join('') || '<div class="hint">تصویری موجود نیست.</div>';
+  $('#pickGrid').querySelectorAll('.it').forEach(el => el.onclick = () => pickDone(el.dataset.p));
+}
+function pickDone(p){ const cb = pickCb; closePicker(); if (cb) cb(p); }
+function closePicker(){ $('#picker').classList.add('hide'); pickCb = null; }
+$('#fileIn').addEventListener('change', async e => {
+  const f = e.target.files[0]; e.target.value = '';
+  if (!f) return;
+  try { const p = await processFile(f, pickCtx); pickDone(p); toast('تصویر آماده شد (با انتشار آپلود می‌شود)'); }
+  catch (err) { toast('خواندن تصویر ممکن نشد'); }
+});
+$('#picker').addEventListener('click', e => { if (e.target.id === 'picker') closePicker(); });
+
+/* ===================== دسته‌ها ===================== */
+const curC = () => S.menu[curCat];
+function renderCats(){
+  $('#catList').innerHTML = S.menu.map((c, i) =>
+    '<div class="cat-item' + (i === curCat ? ' on' : '') + '" onclick="selCat(' + i + ')">' +
+    '<span class="ic">' + esc(c.icon || '•') + '</span><span class="nm">' + esc(c.category || 'بدون نام') + '</span>' +
+    '<span class="ct">' + c.products.length + '</span>' +
+    '<span class="mv"><button class="mini" onclick="event.stopPropagation();moveCat(' + i + ',-1)">▲</button> <button class="mini" onclick="event.stopPropagation();moveCat(' + i + ',1)">▼</button></span></div>'
+  ).join('');
+}
+function renderCatEdit(){
+  const c = curC(), box = $('#catEdit');
+  if (!c) { box.innerHTML = '<div class="empty">هنوز دسته‌ای ندارید. «دستهٔ جدید» را بزنید.</div>'; return; }
+  box.innerHTML =
+    '<div class="row" style="align-items:flex-start">' +
+      '<div style="flex:1;min-width:200px"><label class="f">نام دسته</label><input type="text" value="' + esc(c.category) + '" oninput="setCat(\'category\',this.value.replace(/[<>&]/g,\'\'))">' +
+      '<label class="f" style="margin-top:8px">آیکون (ایموجی)</label><input type="text" value="' + esc(c.icon) + '" maxlength="4" style="width:90px;text-align:center;font-size:1.2rem" oninput="setCat(\'icon\',this.value)">' +
+      '<div class="emoji-row">' + EMOJIS.map(e => '<button type="button" onclick="setCat(\'icon\',\'' + e + '\',true)">' + e + '</button>').join('') + '</div></div>' +
+      '<div><label class="f">تصویر بنر دسته (اختیاری)</label><div class="cat-banner-prev" onclick="pickCatBanner()" style="' + (c.image ? 'background-image:url(\'' + esc(imgSrc(c.image)) + '\')' : '') + '">' + (c.image ? '' : '＋ انتخاب بنر') + '</div>' +
+      (c.image ? '<button class="btn ghost sm" style="margin-top:4px" onclick="setCat(\'image\',\'\',true)">حذف بنر</button>' : '') + '</div>' +
+    '</div>' +
+    '<div class="row" style="margin-top:10px"><button class="btn danger sm" onclick="delCat()">🗑 حذف این دسته و محصولاتش</button></div>';
+}
+function selCat(i){ curCat = i; curSub = null; $('#q').value = ''; renderMenuTab(); }
+function setCat(k, v, rerender){ const c = curC(); if (!c) return; c[k] = v; changed(); if (k === 'category' || k === 'icon' || rerender) { renderCats(); if (rerender) renderCatEdit(); } }
+function pickCatBanner(){ openPicker('banner', p => { setCat('image', p, true); }); }
+function addCat(){ S.menu.push({ category: 'دستهٔ جدید', icon: '📦', image: '', products: [] }); curCat = S.menu.length - 1; curSub = null; changed(); renderMenuTab(); setTimeout(() => { const i = $('#catEdit input'); if (i) { i.focus(); i.select(); } }, 50); }
+function delCat(){ const c = curC(); if (!c) return; if (!confirm('دستهٔ «' + c.category + '» با ' + c.products.length + ' محصول حذف شود؟')) return; S.menu.splice(curCat, 1); curCat = Math.max(0, curCat - 1); curSub = null; changed(); renderMenuTab(); }
+function moveCat(i, d){ const j = i + d; if (j < 0 || j >= S.menu.length) return; [S.menu[i], S.menu[j]] = [S.menu[j], S.menu[i]]; if (curCat === i) curCat = j; else if (curCat === j) curCat = i; changed(); renderCats(); }
+
+/* ===================== زیرمجموعه‌ها ===================== */
+function subsOf(c){ const m = new Map(); c.products.forEach(p => { const k = (p.sub || '').trim(); m.set(k, (m.get(k) || 0) + 1); }); return m; }
+function renderSubBar(){
+  const c = curC(), bar = $('#subBar'); if (!c) { bar.innerHTML = ''; return; }
+  const m = subsOf(c); const named = [...m.keys()].filter(Boolean);
+  if (!named.length) { bar.innerHTML = '<span class="hint">زیرمجموعه‌ای تعریف نشده؛ در هر محصول می‌توانید نام زیرمجموعه بنویسید.</span>'; return; }
+  let h = '<span class="subchip' + (curSub === null ? ' on' : '') + '" onclick="setSubFilter(null)" style="cursor:pointer;padding-left:10px">همه (' + c.products.length + ')</span>';
+  named.forEach(k => { h += '<span class="subchip' + (curSub === k ? ' on' : '') + '"><span style="cursor:pointer" data-sub="' + esc(k) + '" onclick="setSubFilter(this.dataset.sub)">' + esc(k) + ' (' + m.get(k) + ')</span><button title="تغییر نام" data-sub="' + esc(k) + '" onclick="renameSub(this.dataset.sub)">✎</button><button title="حذف زیرمجموعه (محصولات می‌مانند)" data-sub="' + esc(k) + '" onclick="removeSub(this.dataset.sub)">✕</button></span>'; });
+  if (m.get('')) h += '<span class="subchip' + (curSub === '' ? ' on' : '') + '" onclick="setSubFilter(\'\')" style="cursor:pointer;padding-left:10px">بدون زیرمجموعه (' + m.get('') + ')</span>';
+  bar.innerHTML = h;
+}
+function setSubFilter(k){ curSub = k; renderSubBar(); renderProducts(); }
+function renameSub(k){ const n = (prompt('نام جدید زیرمجموعه:', k) || '').trim(); if (!n || n === k) return; curC().products.forEach(p => { if ((p.sub || '').trim() === k) p.sub = n; }); if (curSub === k) curSub = n; changed(); renderSubBar(); renderProducts(); }
+function removeSub(k){ if (!confirm('زیرمجموعهٔ «' + k + '» حذف شود؟ محصولاتش حذف نمی‌شوند و فقط بدون زیرمجموعه می‌شوند.')) return; curC().products.forEach(p => { if ((p.sub || '').trim() === k) p.sub = ''; }); if (curSub === k) curSub = null; changed(); renderSubBar(); renderProducts(); }
+
+/* ===================== محصولات ===================== */
+function priceHtml(p, i){
+  if (Array.isArray(p.prices) && p.prices.length) {
+    return '<div>' + p.prices.map((x, r) =>
+      '<div class="prow" style="margin-bottom:4px"><input type="text" placeholder="عنوان (مثلاً تک‌شات)" value="' + esc(x.label) + '" oninput="PR(' + i + ',' + r + ',\'label\',this.value)">' +
+      '<input type="text" class="pv ltr price-in" inputmode="numeric" placeholder="قیمت" value="' + esc(x.price) + '" oninput="PR(' + i + ',' + r + ',\'price\',this.value)" onchange="this.value=curC().products[' + i + '].prices[' + r + '].price">' +
+      '<button class="mini" title="حذف ردیف" onclick="delPriceRow(' + i + ',' + r + ')">✕</button></div>').join('') +
+      '<div class="row"><button class="btn ghost sm" onclick="addPriceRow(' + i + ')">＋ ردیف قیمت</button><button class="btn ghost sm" onclick="toSingle(' + i + ')">تک‌قیمتی</button></div></div>';
+  }
+  return '<div class="prow"><input type="text" class="ltr price-in" inputmode="numeric" placeholder="قیمت (تومان)" value="' + esc(p.price) + '" oninput="P(' + i + ',\'price\',fmt(digits(this.value)))" onchange="this.value=curC().products[' + i + '].price" style="max-width:180px"><span class="hint">تومان</span><button class="btn ghost sm" onclick="toMulti(' + i + ')">چندقیمتی</button></div>';
+}
+function productCard(i){
+  const c = curC(), p = c.products[i];
+  const others = S.menu.map((x, ci) => ci === curCat ? '' : '<option value="' + ci + '">' + esc(x.category) + '</option>').join('');
+  const subList = [...subsOf(c).keys()].filter(Boolean).map(s => '<option value="' + esc(s) + '">').join('');
+  return '<div class="pc' + (p.available === false ? ' off' : '') + '" id="pc' + i + '">' +
+    '<div class="pc-img" onclick="pickProdImg(' + i + ')">' + (p.image ? '<img src="' + esc(imgSrc(p.image)) + '" onerror="this.style.display=\'none\'">' : '') + '<span>' + (p.image ? 'تغییر تصویر' : '＋ تصویر') + '</span></div>' +
+    '<div class="pc-fields">' +
+      '<input type="text" placeholder="نام محصول" value="' + esc(p.name) + '" oninput="P(' + i + ',\'name\',this.value)" style="font-weight:700">' +
+      '<input type="text" placeholder="توضیح کوتاه (اختیاری)" value="' + esc(p.subtitle) + '" oninput="P(' + i + ',\'subtitle\',this.value)">' +
+      priceHtml(p, i) +
+      '<div class="r2"><input type="text" list="dl' + i + '" placeholder="زیرمجموعه (اختیاری)" value="' + esc(p.sub) + '" oninput="P(' + i + ',\'sub\',this.value)" onchange="renderSubBar()"><datalist id="dl' + i + '">' + subList + '</datalist>' +
+      '<input type="text" placeholder="برچسب‌ها (با ویرگول جدا کنید)" value="' + esc((p.tags || []).join('، ')) + '" oninput="P(' + i + ',\'tags\',this.value.split(/[,،]/).map(s=>s.trim()).filter(Boolean))"></div>' +
+    '</div>' +
+    '<div class="pc-side">' +
+      '<label class="sw"><input type="checkbox" ' + (p.available !== false ? 'checked' : '') + ' onchange="P(' + i + ',\'available\',this.checked);document.getElementById(\'pc' + i + '\').classList.toggle(\'off\',!this.checked)"> موجود</label>' +
+      '<div class="row"><button class="mini" title="بالا" onclick="moveP(' + i + ',-1)">▲</button><button class="mini" title="پایین" onclick="moveP(' + i + ',1)">▼</button><button class="mini" title="کپی" onclick="dupP(' + i + ')">⧉</button><button class="mini" title="حذف" onclick="delP(' + i + ')" style="color:var(--danger)">🗑</button></div>' +
+      (others ? '<select onchange="moveToCat(' + i + ',this.value)" style="font-size:.8rem;padding:4px"><option value="">انتقال به دسته…</option>' + others + '</select>' : '') +
+    '</div></div>';
+}
+function renderProducts(){
+  const c = curC(), box = $('#plist');
+  if (!c) { box.innerHTML = ''; return; }
+  const q = normalize($('#q').value);
+  const idxs = c.products.map((p, i) => i).filter(i => {
+    const p = c.products[i];
+    if (q && !normalize(p.name + ' ' + (p.subtitle || '')).includes(q)) return false;
+    if (curSub !== null && (p.sub || '').trim() !== curSub) return false;
+    return true;
+  });
+  if (!idxs.length) { box.innerHTML = '<div class="empty">' + (c.products.length ? 'محصولی با این فیلتر پیدا نشد.' : 'این دسته هنوز محصولی ندارد. «محصول جدید» را بزنید.') + '</div>'; return; }
+  const hasSub = c.products.some(p => (p.sub || '').trim());
+  const order = [], groups = {};
+  idxs.forEach(i => { const k = (c.products[i].sub || '').trim(); if (!(k in groups)) { groups[k] = []; order.push(k); } groups[k].push(i); });
+  box.innerHTML = order.map(k => (hasSub ? '<h4 class="grp">' + (k ? esc(k) : 'بدون زیرمجموعه') + '</h4>' : '') + groups[k].map(productCard).join('')).join('');
+}
+function renderMenuTab(){ renderCats(); renderCatEdit(); renderSubBar(); renderProducts(); }
+function P(i, k, v){ curC().products[i][k] = v; changed(); }
+function PR(i, r, k, v){ const p = curC().products[i]; p.prices[r][k] = k === 'price' ? fmt(digits(v)) : v; changed(); }
+function toMulti(i){ const p = curC().products[i]; p.prices = [{ label: '', price: p.price || '' }, { label: '', price: '' }]; changed(); renderProducts(); }
+function toSingle(i){ const p = curC().products[i]; const f = (p.prices || []).find(x => digits(x.price)); p.price = f ? f.price : ''; delete p.prices; changed(); renderProducts(); }
+function addPriceRow(i){ curC().products[i].prices.push({ label: '', price: '' }); changed(); renderProducts(); }
+function delPriceRow(i, r){ const p = curC().products[i]; p.prices.splice(r, 1); if (p.prices.length < 2 && !p.prices.some(x => x.label)) { toSingle(i); return; } changed(); renderProducts(); }
+function pickProdImg(i){ openPicker('product', p => { curC().products[i].image = p; changed(); renderProducts(); }); }
+function addProduct(){
+  const c = curC(); if (!c) { toast('ابتدا یک دسته بسازید'); return; }
+  c.products.push({ name: '', subtitle: '', sub: (curSub || ''), price: '', tags: [], available: true, image: '' });
+  $('#q').value = ''; changed(); renderMenuTab();
+  const cards = document.querySelectorAll('.pc'); const last = [...cards].find(el => el.id === 'pc' + (c.products.length - 1));
+  if (last) { last.scrollIntoView({ block: 'center', behavior: 'smooth' }); const inp = last.querySelector('input[type=text]'); if (inp) setTimeout(() => inp.focus(), 300); }
+}
+function moveP(i, d){ const ps = curC().products, k = (ps[i].sub || '').trim(); let j = i + d; while (j >= 0 && j < ps.length && (ps[j].sub || '').trim() !== k) j += d; if (j < 0 || j >= ps.length) return; [ps[i], ps[j]] = [ps[j], ps[i]]; changed(); renderProducts(); }
+function dupP(i){ const ps = curC().products; const n = clone(ps[i]); n.name = n.name + ' (کپی)'; ps.splice(i + 1, 0, n); changed(); renderMenuTab(); }
+function delP(i){ const ps = curC().products; if (!confirm('محصول «' + (ps[i].name || 'بدون نام') + '» حذف شود؟')) return; ps.splice(i, 1); changed(); renderMenuTab(); }
+function moveToCat(i, ci){ if (ci === '') return; const p = curC().products.splice(i, 1)[0]; S.menu[+ci].products.push(p); toast('منتقل شد به «' + S.menu[+ci].category + '»'); changed(); renderMenuTab(); }
+function bulkPrice(scope){
+  const mode = $('#bkMode').value, val = parseFloat(fa2en($('#bkVal').value).replace(/[^\d.\-]/g, '')), rnd = +$('#bkRound').value;
+  if (!Number.isFinite(val) || val === 0) { toast('مقدار تغییر را وارد کنید'); return; }
+  const cats = scope === 'all' ? S.menu : [curC()].filter(Boolean);
+  let n = 0; cats.forEach(c => c.products.forEach(p => { n++; }));
+  if (!n) return;
+  if (!confirm('قیمت ' + n + ' محصول ' + (scope === 'all' ? 'کل منو' : 'این دسته') + ' ' + (mode === 'pct' ? val + '٪' : val.toLocaleString('fa-IR') + ' تومان') + ' تغییر کند؟')) return;
+  const f = s => { const x = parseInt(digits(s)); if (!x) return s; let y = mode === 'pct' ? x * (1 + val / 100) : x + val; if (rnd > 0) y = Math.round(y / rnd) * rnd; return fmt(Math.max(0, Math.round(y))); };
+  cats.forEach(c => c.products.forEach(p => { if (p.price) p.price = f(p.price); if (p.prices) p.prices.forEach(x => { if (x.price) x.price = f(x.price); }); }));
+  changed(); renderProducts(); toast('قیمت‌ها تغییر کرد (هنوز منتشر نشده)');
+}
+
+/* ===================== اطلاعات و برند ===================== */
+function renderInfo(){
+  document.querySelectorAll('#t-info [data-k]').forEach(el => { const v = S.info[el.dataset.k]; el.value = v == null ? '' : v; el.oninput = () => { S.info[el.dataset.k] = el.value; changed(); }; });
+  $('#sliderList').innerHTML = (S.info.images || []).map((p, i) =>
+    '<div class="img-tile"><div class="th" style="background-image:url(\'' + esc(imgSrc(p)) + '\')"></div><div class="row" style="margin-top:6px"><button class="mini" onclick="moveSlide(' + i + ',-1)">▶</button><button class="mini" onclick="moveSlide(' + i + ',1)">◀</button><span class="sp"></span><button class="mini" onclick="chgSlide(' + i + ')">✎</button><button class="mini" style="color:var(--danger)" onclick="delSlide(' + i + ')">🗑</button></div></div>').join('') || '<div class="hint">تصویری ندارید.</div>';
+}
+function addSlide(){ openPicker('slider', p => { if (!p) return; S.info.images.push(p); changed(); renderInfo(); }); }
+function chgSlide(i){ openPicker('slider', p => { if (!p) return; S.info.images[i] = p; changed(); renderInfo(); }); }
+function delSlide(i){ S.info.images.splice(i, 1); changed(); renderInfo(); }
+function moveSlide(i, d){ const a = S.info.images, j = i + d; if (j < 0 || j >= a.length) return; [a[i], a[j]] = [a[j], a[i]]; changed(); renderInfo(); }
+function renderBrand(){
+  document.querySelectorAll('#t-brand [data-b]').forEach(el => { const v = S.brand[el.dataset.b]; el.value = v == null ? '' : v; el.oninput = () => { S.brand[el.dataset.b] = el.type === 'number' ? el.value : el.value; changed(); if (el.dataset.b === 'name') $('#brandName').textContent = '— ' + el.value; }; });
+  const items = [['logo', 'لوگو'], ['favicon', 'فاوآیکون (اختیاری)'], ['appleTouchIcon', 'آیکون iOS (اختیاری)']];
+  $('#brandImgs').innerHTML = items.map(([k, t]) => '<div class="img-tile"><div class="th" style="background-size:contain;background-repeat:no-repeat;background-position:center;background-image:' + (S.brand[k] ? 'url(\'' + esc(imgSrc(S.brand[k])) + '\')' : 'none') + '"></div><div class="hint" style="margin:4px 0">' + t + '</div><div class="row"><button class="btn ghost sm" onclick="pickBrand(\'' + k + '\')">انتخاب</button>' + (S.brand[k] ? '<button class="mini" onclick="clearBrand(\'' + k + '\')">✕</button>' : '') + '</div></div>').join('');
+  $('#brandName').textContent = S.brand.name ? '— ' + S.brand.name : '';
+}
+function pickBrand(k){ openPicker(k === 'logo' ? 'logo' : 'item', p => { S.brand[k] = p; changed(); renderBrand(); }); }
+function clearBrand(k){ S.brand[k] = ''; changed(); renderBrand(); }
+
+/* ===================== ناوبری ===================== */
+function renderAll(){ renderMenuTab(); renderInfo(); renderBrand(); renderPubSummary(); }
+function goTab(t){
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+  ['menu','info','brand','publish','guide'].forEach(x => $('#t-' + x).classList.toggle('hide', x !== t));
+  if (t === 'publish') renderPubSummary();
+  window.scrollTo({ top: 0 });
+}
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => goTab(b.dataset.t));
+function openIndex(){ window.open('index.html', '_blank'); }
+
+/* ===================== شروع ===================== */
+loadCfg();
+loadAll();
+</script>
+</body>
+</html>

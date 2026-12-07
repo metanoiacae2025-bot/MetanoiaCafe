@@ -18,6 +18,7 @@ window.cafeBrand = {
     // نام کافه
     name: "کافه متانویا",
     shortName: "متانویا",
+    slogan: "نوری در دل تاریکی",
     
     // رنگ‌ها
     themeColor: "#1E1E1E",
