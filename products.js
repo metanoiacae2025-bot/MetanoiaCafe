@@ -41,21 +41,21 @@ window.menuData = [
         "image": "images/EspressoVIP.jpg"
       },
       {
-        "name": "آمریکانو روبوستا",
+        "name": "آمریکانو",
         "subtitle": "اسپرسو به همراه آب جوش",
+        "prices": [
+          {
+            "label": "روبوستا",
+            "price": "200،000"
+          },
+          {
+            "label": "عربیکا",
+            "price": "220،000"
+          }
+        ],
         "price": "200،000",
         "tags": [
           "کافئین بالا"
-        ],
-        "available": true,
-        "image": "images/Americano.jpeg"
-      },
-      {
-        "name": "آمریکانو عربیکا",
-        "subtitle": "اسپرسو به همراه آب جوش",
-        "price": "220،000",
-        "tags": [
-          "پریمیوم"
         ],
         "available": true,
         "image": "images/Americano.jpeg"
@@ -73,6 +73,20 @@ window.menuData = [
       {
         "name": "لاته",
         "subtitle": "ترکیب کلاسیک اسپرسو و فوم شیر",
+        "prices": [
+          {
+            "label": "ساده",
+            "price": "250،000"
+          },
+          {
+            "label": "نوتلا",
+            "price": "330،000"
+          },
+          {
+            "label": "نوتلا توت فرنگی",
+            "price": "350،000"
+          }
+        ],
         "price": "250،000",
         "tags": [
           "محبوب"
@@ -81,44 +95,25 @@ window.menuData = [
         "image": "images/Latteh.jpg"
       },
       {
-        "name": "لاته نوتلا",
-        "subtitle": "طعم جذاب شکلات نوتلا اصل",
+        "name": "لاته دارچین عسل",
+        "subtitle": "ترکیب گرم دارچین و عسل کوهی",
+        "prices": [
+          {
+            "label": "قهوه روبوستا",
+            "price": "330،000"
+          },
+          {
+            "label": "قهوه عربیکا",
+            "price": "350،000"
+          }
+        ],
         "price": "330،000",
         "tags": [
-          "محبوب"
-        ],
-        "available": true,
-        "image": "images/Latteh.jpg"
-      },
-      {
-        "name": "لاته نوتلا توت فرنگی",
-        "subtitle": "طعم جذاب شکلات نوتلا اصل به همراه سیروپ توت فرنگی",
-        "price": "350،000",
-        "tags": [
-          "طعمی خاص"
-        ],
-        "available": true,
-        "image": "images/Latteh.jpg"
-      },
-      {
-        "name": "لاته دارچین عسل(قهوه روبوستا)",
-        "subtitle": "ترکیب گرم دارچین و عسل کوهی، قهوه روبوستا",
-        "price": "330،000",
-        "tags": [
+          "طعمی خاص",
           "شیرین و گرم"
         ],
         "available": true,
-        "image": "images/Latteh.jpg"
-      },
-      {
-        "name": "(قهوه عربیکا)لاته دارچین عسل",
-        "subtitle": "ترکیب گرم دارچین و عسل کوهی، قهوه روبوستا",
-        "price": "350،000",
-        "tags": [
-          "شیرین و گرم"
-        ],
-        "available": true,
-        "image": "images/Latteh.jpg"
+        "image": ""
       },
       {
         "name": "کاپوچینو",
@@ -174,7 +169,7 @@ window.menuData = [
   },
   {
     "category": "نوشیدنی های گرم",
-    "icon": "🫖",
+    "icon": "☕",
     "image": "",
     "products": [
       {
@@ -190,29 +185,23 @@ window.menuData = [
       {
         "name": "هات چاکلت",
         "subtitle": "شیر، پودر هات چاکلت",
+        "prices": [
+          {
+            "label": "ساده",
+            "price": "250،000"
+          },
+          {
+            "label": "فندقی",
+            "price": "270،000"
+          },
+          {
+            "label": "نعنایی",
+            "price": "250،000"
+          }
+        ],
         "price": "250،000",
         "tags": [
           "خوراک زمستان"
-        ],
-        "available": true,
-        "image": "images/HotChocalate.jpeg"
-      },
-      {
-        "name": "هات چاکلت فندقی",
-        "subtitle": "شیر، پودر هات چاکلت فندقی، فندق",
-        "price": "270،000",
-        "tags": [
-          "طعمی از دل فندق"
-        ],
-        "available": true,
-        "image": "images/HotChocalate.jpeg"
-      },
-      {
-        "name": "هات چاکلت نعنایی",
-        "subtitle": "شیر، پودر هات چاکلت نعنایی",
-        "price": "250،000",
-        "tags": [
-          "طعمی از دل نعنا"
         ],
         "available": true,
         "image": "images/HotChocalate.jpeg"
@@ -566,7 +555,7 @@ window.menuData = [
   },
   {
     "category": "چای ها",
-    "icon": "🫖",
+    "icon": "🍵",
     "image": "",
     "products": [
       {
@@ -778,7 +767,7 @@ window.menuData = [
   },
   {
     "category": "نوشیدنی های متفرقه",
-    "icon": "🧋",
+    "icon": "🥛",
     "image": "",
     "products": [
       {
@@ -790,44 +779,34 @@ window.menuData = [
         "image": ""
       },
       {
-        "name": "لایف رژیمی",
+        "name": "لایف",
         "subtitle": "",
+        "prices": [
+          {
+            "label": "رژیمی",
+            "price": "150،000"
+          },
+          {
+            "label": "لیمو",
+            "price": "150،000"
+          },
+          {
+            "label": "بلوبری",
+            "price": "150،000"
+          },
+          {
+            "label": "میکس بری",
+            "price": "150،000"
+          },
+          {
+            "label": "مشکی",
+            "price": "150،000"
+          }
+        ],
         "price": "150،000",
         "tags": [],
         "available": true,
         "image": "images/Hrejimi.jpg"
-      },
-      {
-        "name": "لایف لیمو",
-        "subtitle": "",
-        "price": "150،000",
-        "tags": [],
-        "available": true,
-        "image": "images/Hlemon.jpg"
-      },
-      {
-        "name": "لایف بلوبری",
-        "subtitle": "",
-        "price": "150،000",
-        "tags": [],
-        "available": true,
-        "image": "images/hb.jpg"
-      },
-      {
-        "name": "لایف میکس بری",
-        "subtitle": "",
-        "price": "150،000",
-        "tags": [],
-        "available": true,
-        "image": "images/Hmixberry.jpg"
-      },
-      {
-        "name": "لایف مشکی",
-        "subtitle": "",
-        "price": "150،000",
-        "tags": [],
-        "available": true,
-        "image": "images/Hmeshki.jpg"
       }
     ]
   }
