@@ -118,6 +118,30 @@ details.bulk summary{cursor:pointer;font-weight:700;color:var(--petrol)}
   .pc-side{grid-column:1 / -1;flex-direction:row;flex-wrap:wrap;align-items:center}
   .pc-fields .r2,.pc-fields .r3,.grid2,.grid3{grid-template-columns:1fr}
 }
+
+.layout{display:block}
+.wrap.wide{max-width:1600px}
+.pv{background:var(--card);border-radius:var(--r);box-shadow:0 2px 12px rgba(15,40,38,.12);padding:10px;display:flex;flex-direction:column;gap:8px}
+.pv .pvh{display:flex;align-items:center;gap:6px}
+.pv .pvh b{flex:1;font-size:.9rem;color:var(--petrol)}
+.pv iframe{width:100%;border:8px solid #16211F;border-radius:26px;background:#fff;height:calc(100vh - 220px);min-height:420px}
+#pvMsg{font-size:.8rem;color:var(--danger)}
+.gate{position:fixed;inset:0;z-index:500;background:var(--petrol);display:flex;align-items:center;justify-content:center;padding:16px}
+.gbox{background:#fff;border-radius:18px;padding:22px;max-width:380px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.gbox h2{margin:0 0 6px;font-size:1.1rem;color:var(--petrol)}
+.gbox .gerr{color:var(--danger);font-size:.85rem;min-height:1.3em;margin-top:6px}
+.hist{border:1px solid var(--border);border-radius:12px;padding:10px;margin-bottom:8px;background:#fff}
+.hist pre{margin:4px 0 0;white-space:pre-wrap;font-family:inherit;font-size:.85rem;color:var(--text)}
+#pubDiff ul{margin:4px 0;padding-right:20px;font-size:.88rem}
+@media (min-width:1100px){
+  .layout.pvon{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:14px;align-items:start}
+  .layout.pvon .pv{position:sticky;top:112px}
+  #pvClose{display:none}
+}
+@media (max-width:1099px){
+  .pv{position:fixed;inset:0;z-index:90;border-radius:0}
+  .pv iframe{height:auto;flex:1;min-height:0}
+}
 </style>
 </head>
 <body>
@@ -125,7 +149,9 @@ details.bulk summary{cursor:pointer;font-weight:700;color:var(--petrol)}
 <div class="topbar">
   <h1>⚙️ پنل مدیریت منو <span id="brandName" class="hint" style="color:#cfe"></span></h1>
   <span id="status" class="chip">بدون تغییر</span>
+  <button class="btn sm" id="pvBtn" onclick="pvToggle()">📱 پیش‌نمایش زنده</button>
   <button class="btn sm" onclick="openIndex()">👁 مشاهدهٔ منو</button>
+  <button class="btn sm" onclick="lockNow()">🔒 قفل</button>
   <button class="btn primary" onclick="goTab('publish')">🚀 انتشار تغییرات</button>
 </div>
 
@@ -134,11 +160,13 @@ details.bulk summary{cursor:pointer;font-weight:700;color:var(--petrol)}
   <button class="tab" data-t="info">📍 اطلاعات کافه</button>
   <button class="tab" data-t="brand">🏷 برند و لوگو</button>
   <button class="tab" data-t="publish">🚀 انتشار</button>
+  <button class="tab" data-t="history">📜 تاریخچه</button>
   <button class="tab" data-t="guide">📖 راهنما</button>
 </div>
 
-<div class="wrap">
+<div class="wrap" id="wrap">
   <div id="banners"></div>
+  <div class="layout" id="layout">
   <div class="panel">
 
     <!-- ===== منو ===== -->
@@ -229,12 +257,23 @@ details.bulk summary{cursor:pointer;font-weight:700;color:var(--petrol)}
       <p class="hint">توکن فقط در همین مرورگر ذخیره می‌شود. روی دستگاه‌های شخصی استفاده کنید. راهنمای ساخت توکن در تب «راهنما» است.</p>
       <h2 class="sec">وضعیت تغییرات</h2>
       <div id="pubSummary" class="hint"></div>
+      <div id="pubDiff"></div>
       <div class="row" style="margin:12px 0">
         <button class="btn primary" id="pubBtn" onclick="publish()">🚀 انتشار روی سایت</button>
         <button class="btn ghost" onclick="downloadZip()">⬇️ دانلود فایل‌ها (ZIP)</button>
         <button class="btn ghost" onclick="revertAll()">↩️ لغو تغییرات و بارگذاری مجدد</button>
       </div>
       <div class="log hide" id="log"></div>
+      <h2 class="sec">رمز ورود به پنل</h2>
+      <div class="row"><input type="password" id="newPw" placeholder="رمز جدید (حداقل ۶ کاراکتر)" style="max-width:260px" autocomplete="new-password"><button class="btn ghost sm" onclick="changePassword()">تعیین / تغییر رمز</button></div>
+      <p class="hint">رمز به‌صورت هش‌شده در فایل <span class="mono">admin-lock.json</span> ذخیره می‌شود (برای نوشتن آن توکن لازم است). این رمز یک قفل ساده است؛ امنیت واقعی انتشار با توکن GitHub است.</p>
+    </section>
+
+    <!-- ===== تاریخچه ===== -->
+    <section id="t-history" class="hide">
+      <div class="row"><b style="color:var(--petrol)">نسخه‌های منتشرشدهٔ منو</b><span class="sp"></span><button class="btn ghost sm" onclick="loadHistory()">↻ بازخوانی</button></div>
+      <p class="hint">هر انتشار یک نسخه است. «بازگردانی» آن نسخه را در ویرایشگر باز می‌کند (به‌صورت تغییر ذخیره‌نشده)؛ بعد از بررسی، منتشرش کنید.</p>
+      <div id="histBox"></div>
     </section>
 
     <!-- ===== راهنما ===== -->
@@ -259,12 +298,24 @@ details.bulk summary{cursor:pointer;font-weight:700;color:var(--petrol)}
         <li>محصولات ناموجود در منوی مشتری آخرِ همان دسته نمایش داده می‌شوند.</li>
         <li>زیرمجموعه‌ها: در هر محصول نام زیرمجموعه را بنویسید؛ محصولاتِ هم‌نام زیر یک عنوان گروه می‌شوند.</li>
         <li>تصاویر هنگام انتخاب خودکار کوچک و بهینه می‌شوند.</li>
+        <li>با هر انتشار، نسخهٔ <span class="mono">sw.js</span> خودکار یک واحد بالا می‌رود؛ دیگر نیازی به تغییر دستی نیست.</li>
+        <li>پیش‌نمایش زنده (دکمهٔ بالای صفحه) منو را همان‌طور که مشتری می‌بیند و با تغییراتِ ذخیره‌نشدهٔ شما نشان می‌دهد.</li>
+        <li>تب «تاریخچه» نسخه‌های قبلی را نشان می‌دهد و می‌توانید هر کدام را بازگردانی کنید.</li>
         <li>این صفحه در منو لینک نشده و برای موتورهای جست‌وجو noindex است. نام فایل را می‌توانید عوض کنید.</li>
       </ul>
     </section>
 
   </div>
+  <aside id="pv" class="pv hide" aria-label="پیش‌نمایش زنده منو">
+    <div class="pvh"><b>📱 پیش‌نمایش زنده</b><button class="btn ghost sm" onclick="refreshPreview()">↻</button><button class="btn sm primary" id="pvClose" onclick="pvToggle()">✕ بستن</button><button class="btn sm primary" onclick="pvToggle()" style="display:none" id="pvClose2">✕</button></div>
+    <div id="pvMsg"></div>
+    <iframe id="pvFrame" title="پیش‌نمایش منو"></iframe>
+    <div class="hint">با هر تغییر خودکار به‌روز می‌شود. دستهٔ در حال ویرایش در پیش‌نمایش انتخاب می‌شود.</div>
+  </aside>
+  </div>
 </div>
+
+<div class="gate hide" id="gate"><div class="gbox"><h2>🔒 پنل مدیریت منو</h2><div id="gateBody"></div></div></div>
 
 <!-- ===== انتخابگر تصویر ===== -->
 <div class="modal hide" id="picker">
@@ -330,6 +381,7 @@ function changed(){
   updateStatus();
   clearTimeout(saveT);
   saveT = setTimeout(saveDraft, 600);
+  schedulePreview();
 }
 function updateStatus(){
   const d = isDirty(), el = $('#status');
@@ -473,11 +525,13 @@ async function saveCfg(test){
 function forgetToken(){ cfg.token = ''; $('#cfgToken').value = ''; localStorage.setItem('mx_cfg', JSON.stringify(cfg)); $('#cfgState').textContent = 'توکن حذف شد'; }
 
 /* ===================== تولید فایل‌ها ===================== */
-function cleanMenu(){
+const ident = p => p;
+function cleanMenu(m){
+  m = m || ident;
   return S.menu.map(c => {
     const o = { category: c.category.trim() };
     if (c.icon) o.icon = c.icon;
-    o.image = c.image || '';
+    o.image = c.image ? m(c.image) : '';
     o.products = c.products.map(p => {
       const q = { name: p.name.trim(), subtitle: (p.subtitle || '').trim() };
       if (p.sub && p.sub.trim()) q.sub = p.sub.trim();
@@ -488,31 +542,34 @@ function cleanMenu(){
       } else q.price = p.price ? fmt(digits(p.price)) : '';
       q.tags = (p.tags || []).map(t => t.trim()).filter(Boolean);
       q.available = p.available !== false;
-      q.image = p.image || '';
+      q.image = p.image ? m(p.image) : '';
       return q;
     });
     return o;
   });
 }
-function cleanInfo(){
+function cleanInfo(m){
+  m = m || ident;
   const i = clone(S.info);
   const num = v => { const n = parseFloat(fa2en(v)); return Number.isFinite(n) ? n : null; };
   i.lat = num(i.lat); i.lng = num(i.lng);
   i.mapZoom = parseInt(fa2en(i.mapZoom)) || 16;
   i.instagram = String(i.instagram || '').replace(/^@/, '');
-  i.images = (i.images || []).filter(Boolean);
+  i.images = (i.images || []).filter(Boolean).map(m);
   return i;
 }
-function cleanBrand(){
+function cleanBrand(m){
+  m = m || ident;
   const b = clone(S.brand);
   b.logoWidth = parseInt(b.logoWidth) || 64; b.logoHeight = parseInt(b.logoHeight) || 64;
+  ['logo','favicon','appleTouchIcon'].forEach(k => { if (b[k]) b[k] = m(b[k]); });
   return b;
 }
-function genProducts(){
-  return 'window.menuData = ' + JSON.stringify(cleanMenu(), null, 2) + ';\n\n/* ===== اطلاعات کافه ===== */\nwindow.cafeInfo = ' + JSON.stringify(cleanInfo(), null, 4) + ';\n';
+function genProducts(m){
+  return 'window.menuData = ' + JSON.stringify(cleanMenu(m), null, 2) + ';\n\n/* ===== اطلاعات کافه ===== */\nwindow.cafeInfo = ' + JSON.stringify(cleanInfo(m), null, 4) + ';\n';
 }
-function genBrand(){
-  return '/* =====================================================\n   brand.js — تنظیمات لوگو و برند کافه\n   (این فایل توسط پنل مدیریت تولید می‌شود)\n   ===================================================== */\nwindow.cafeBrand = ' + JSON.stringify(cleanBrand(), null, 4) + ';\n';
+function genBrand(m){
+  return '/* =====================================================\n   brand.js — تنظیمات لوگو و برند کافه\n   (این فایل توسط پنل مدیریت تولید می‌شود)\n   ===================================================== */\nwindow.cafeBrand = ' + JSON.stringify(cleanBrand(m), null, 4) + ';\n';
 }
 function genManifest(){
   if (!manifest) return null;
@@ -522,6 +579,16 @@ function genManifest(){
   if (b.themeColor) m.theme_color = b.themeColor;
   if (b.backgroundColor) m.background_color = b.backgroundColor;
   return JSON.stringify(m, null, 2);
+}
+/* افزایش خودکار نسخهٔ سرویس‌ورکر (آخرین عدد) */
+async function bumpedSw(){
+  let text;
+  try { text = cfg.token ? (await ghFile('sw.js')).text : await fetchText('sw.js'); } catch (e) { return null; }
+  const m = text.match(/const VERSION = (['"])(v?)(\d+(?:\.\d+)*)\1;/);
+  if (!m) return null;
+  const parts = m[3].split('.').map(Number); parts[parts.length - 1]++;
+  const nv = m[2] + parts.join('.');
+  return { text: text.replace(m[0], 'const VERSION = ' + m[1] + nv + m[1] + ';'), version: nv };
 }
 
 /* ===================== اعتبارسنجی ===================== */
@@ -539,13 +606,52 @@ function validate(){
   return errs;
 }
 
-/* ===================== انتشار ===================== */
+/* ===================== تغییرات و انتشار ===================== */
 function logLine(t){ const l = $('#log'); l.classList.remove('hide'); l.textContent += t + '\n'; l.scrollTop = l.scrollHeight; }
+function priceTxt(p){
+  if (Array.isArray(p.prices) && p.prices.length) return p.prices.map(x => (x.label ? x.label + ' ' : '') + (x.price || '؟')).join(' / ');
+  return p.price || '—';
+}
+function computeDiff(){
+  const L = []; let o; try { o = JSON.parse(ORIG); } catch (e) { return L; }
+  const n = JSON.parse(snapshot());
+  const oc = new Map(o.menu.map(c => [c.category, c])), nc = new Map(n.menu.map(c => [c.category, c]));
+  nc.forEach((c, k) => { if (!oc.has(k)) L.push('➕ دستهٔ «' + k + '» (' + c.products.length + ' محصول)'); });
+  oc.forEach((c, k) => { if (!nc.has(k)) L.push('➖ حذف دستهٔ «' + k + '»'); });
+  nc.forEach((c, k) => {
+    const old = oc.get(k); if (!old) return;
+    if ((old.icon || '') !== (c.icon || '') || (old.image || '') !== (c.image || '')) L.push('✏️ دستهٔ «' + k + '»: آیکون/بنر تغییر کرد');
+    const om = new Map(old.products.map(p => [p.name, p])), nm = new Map(c.products.map(p => [p.name, p]));
+    nm.forEach((p, name) => {
+      const q = om.get(name);
+      if (!q) { L.push('➕ «' + name + '» در «' + k + '»'); return; }
+      const ch = [];
+      if (priceTxt(q) !== priceTxt(p)) ch.push('قیمت ' + priceTxt(q) + ' ← ' + priceTxt(p));
+      if ((q.available !== false) !== (p.available !== false)) ch.push(p.available !== false ? 'موجود شد' : 'ناموجود شد');
+      if ((q.sub || '') !== (p.sub || '')) ch.push('زیرمجموعه');
+      if (JSON.stringify([q.subtitle, q.tags, q.image]) !== JSON.stringify([p.subtitle, p.tags, p.image])) ch.push('توضیح/برچسب/تصویر');
+      if (ch.length) L.push('✏️ «' + name + '»: ' + ch.join('، '));
+    });
+    om.forEach((p, name) => { if (!nm.has(name)) L.push('➖ «' + name + '» از «' + k + '»'); });
+    const oo = old.products.map(p => p.name).filter(x => nm.has(x)).join('|'), no = c.products.map(p => p.name).filter(x => om.has(x)).join('|');
+    if (oo !== no) L.push('↕️ ترتیب محصولات «' + k + '» تغییر کرد');
+  });
+  const oo2 = o.menu.map(c => c.category).filter(x => nc.has(x)).join('|'), nn2 = n.menu.map(c => c.category).filter(x => oc.has(x)).join('|');
+  if (oo2 !== nn2) L.push('↕️ ترتیب دسته‌ها تغییر کرد');
+  const kd = (a, b) => [...new Set([...Object.keys(a), ...Object.keys(b)])].filter(k => JSON.stringify(a[k]) !== JSON.stringify(b[k]));
+  const di = kd(o.info, n.info); if (di.length) L.push('📍 اطلاعات کافه: ' + di.join('، '));
+  const db = kd(o.brand, n.brand); if (db.length) L.push('🏷 برند: ' + db.join('، '));
+  const pi = Object.keys(usedPending()).length; if (pi) L.push('🖼 ' + pi + ' تصویر جدید');
+  return L;
+}
 function renderPubSummary(){
   const n = Object.keys(usedPending()).length;
   $('#pubSummary').textContent = isDirty()
     ? 'تغییرات ذخیره‌نشده دارید' + (n ? ' — ' + n + ' تصویر جدید برای آپلود' : '') + '.'
     : 'تغییری برای انتشار وجود ندارد.';
+  const box = $('#pubDiff'); if (!box || $('#t-publish').classList.contains('hide')) return;
+  const L = computeDiff();
+  box.innerHTML = L.length ? '<ul>' + L.slice(0, 80).map(l => '<li>' + esc(l) + '</li>').join('') + (L.length > 80 ? '<li>و ' + (L.length - 80) + ' مورد دیگر…</li>' : '') + '</ul>' : '';
 }
 async function publish(){
   const errs = validate();
@@ -553,6 +659,8 @@ async function publish(){
   if (!cfg.token) { alert('برای انتشار مستقیم، توکن GitHub را وارد کنید (تب راهنما توضیح داده است) یا از «دانلود فایل‌ها» استفاده کنید.'); return; }
   if (!confirm('تغییرات روی سایت منتشر شود؟')) return;
   const btn = $('#pubBtn'); btn.disabled = true; $('#log').textContent = '';
+  const diff = computeDiff();
+  const msg = 'admin: به‌روزرسانی منو' + (diff.length ? '\n\n' + diff.slice(0, 15).join('\n') + (diff.length > 15 ? '\nو ' + (diff.length - 15) + ' مورد دیگر' : '') : '');
   try {
     const imgs = usedPending();
     for (const [path, im] of Object.entries(imgs)) {
@@ -561,7 +669,7 @@ async function publish(){
       logLine('✔ ' + path);
     }
     logLine('⏳ ثبت products.js');
-    await putFile('products.js', toB64(genProducts()), 'admin: update menu');
+    await putFile('products.js', toB64(genProducts()), msg);
     logLine('✔ products.js');
     logLine('⏳ ثبت brand.js');
     await putFile('brand.js', toB64(genBrand()), 'admin: update brand');
@@ -573,6 +681,10 @@ async function publish(){
       logLine('✔ manifest.json');
       manifest = JSON.parse(mf);
     }
+    logLine('⏳ افزایش نسخهٔ sw.js');
+    const sw = await bumpedSw();
+    if (sw) { await putFile('sw.js', toB64(sw.text), 'admin: bump service worker to ' + sw.version); logLine('✔ sw.js → ' + sw.version); }
+    else logLine('⚠️ خط VERSION در sw.js پیدا نشد؛ نسخه افزایش نیافت.');
     S.menu = normalizeState({ menuData: cleanMenu(), cafeInfo: cleanInfo(), cafeBrand: cleanBrand() }).menu;
     ORIG = snapshot(); pending = {}; repoImages = null;
     localStorage.removeItem('mx_draft');
@@ -589,6 +701,7 @@ async function downloadZip(){
   if (errs.length) { alert('ابتدا این موارد را اصلاح کنید:\n\n' + errs.join('\n')); return; }
   const files = [['products.js', genProducts()], ['brand.js', genBrand()]];
   const mf = genManifest(); if (mf) files.push(['manifest.json', mf]);
+  const sw = await bumpedSw(); if (sw) files.push(['sw.js', sw.text]);
   const imgs = usedPending();
   try {
     if (!window.JSZip) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
@@ -605,6 +718,146 @@ async function downloadZip(){
   }
 }
 function dl(blob, name){ const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }
+
+/* ===================== تاریخچه ===================== */
+async function loadHistory(){
+  const box = $('#histBox');
+  if (!cfg.token) { box.innerHTML = '<div class="empty">برای دیدن تاریخچه، توکن GitHub را در تب «انتشار» وارد کنید.</div>'; return; }
+  box.innerHTML = '<div class="empty">در حال بارگذاری…</div>';
+  try {
+    const list = await gh('/commits?path=products.js&per_page=30');
+    box.innerHTML = list.map(c => {
+      const d = new Date(c.commit.author.date).toLocaleString('fa-IR');
+      return '<div class="hist"><div class="row"><b>' + esc(d) + '</b><span class="hint">' + esc(c.commit.author.name || '') + '</span><span class="sp"></span><button class="btn ghost sm" onclick="restoreVersion(\'' + c.sha + '\')">↩️ بازگردانی</button></div><pre>' + esc(c.commit.message) + '</pre></div>';
+    }).join('') || '<div class="empty">نسخه‌ای پیدا نشد.</div>';
+  } catch (e) { box.innerHTML = '<div class="banner err">❌ ' + esc(e.message) + '</div>'; }
+}
+async function restoreVersion(sha){
+  if (!confirm('این نسخه در ویرایشگر باز شود؟ تغییرات ذخیره‌نشدهٔ فعلی جایگزین می‌شوند و تا انتشار دوباره روی سایت اثری ندارد.')) return;
+  try {
+    const [a, b] = await Promise.all([gh('/contents/products.js?ref=' + sha), gh('/contents/brand.js?ref=' + sha).catch(() => null)]);
+    const w = evalData(fromB64(a.content));
+    const bw = b ? evalData(fromB64(b.content)) : {};
+    const ns = normalizeState(w);
+    S.menu = ns.menu; S.info = ns.info;
+    if (bw.cafeBrand) S.brand = Object.assign({}, S.brand, clone(bw.cafeBrand));
+    curCat = 0; curSub = null;
+    renderAll(); changed(); goTab('menu');
+    toast('نسخهٔ انتخابی بارگذاری شد؛ بررسی و منتشر کنید', 3500);
+  } catch (e) { toast('❌ ' + e.message, 4000); }
+}
+
+/* ===================== پیش‌نمایش زنده ===================== */
+let indexHtml = null, pvOn = false, pvTimer = null;
+const SO = '<scr' + 'ipt>', SC = '</scr' + 'ipt>';
+function pvToggle(){ pvOn = !pvOn; localStorage.setItem('mx_pv', pvOn ? '1' : '0'); applyPv(); }
+function applyPv(){
+  $('#pv').classList.toggle('hide', !pvOn);
+  $('#layout').classList.toggle('pvon', pvOn);
+  $('#wrap').classList.toggle('wide', pvOn);
+  $('#pvBtn').textContent = pvOn ? '📱 بستن پیش‌نمایش' : '📱 پیش‌نمایش زنده';
+  $('#pvClose2').style.display = window.innerWidth < 1100 ? '' : 'none';
+  if (pvOn && S.menu.length) refreshPreview();
+}
+function schedulePreview(){ if (!pvOn) return; clearTimeout(pvTimer); pvTimer = setTimeout(refreshPreview, 800); }
+async function refreshPreview(){
+  const fr = $('#pvFrame'), msg = $('#pvMsg'); msg.textContent = '';
+  if (indexHtml === null) {
+    try { indexHtml = await fetchText('index.html'); }
+    catch (e) { msg.textContent = 'index.html خوانده نشد؛ این صفحه باید کنار index.html روی سایت باز شود.'; return; }
+  }
+  let sy = 0; try { sy = fr.contentWindow.scrollY || 0; } catch (_) {}
+  const m = p => pending[p] ? pending[p].dataUrl : p;
+  const safe = t => t.replace(/</g, '\\u003c');
+  const base = location.href.replace(/[^\/]*([?#].*)?$/, '');
+  const cat = curC() ? curC().category.trim() : '';
+  const html = indexHtml
+    .replace('<head>', () => '<head><base href="' + base + '">')
+    .replace(SO.slice(0, -1) + ' src="products.js">' + SC, () => SO + safe(genProducts(m)) + SC)
+    .replace(SO.slice(0, -1) + ' src="brand.js">' + SC, () => SO + safe(genBrand(m)) + SC)
+    .replace("if ('serviceWorker' in navigator)", 'if (false)');
+  fr.onload = () => {
+    setTimeout(() => {
+      try {
+        const w = fr.contentWindow;
+        if (cat) w.eval('if ((window.menuData||[]).some(function(g){return g.category===' + JSON.stringify(cat) + '})) { activeCategory=' + JSON.stringify(cat) + '; renderFilters(); renderMenu(); }');
+        w.scrollTo(0, sy);
+      } catch (_) {}
+    }, 60);
+  };
+  fr.srcdoc = html;
+}
+
+/* ===================== قفل با رمز ===================== */
+const PW_ITER = 150000;
+const hex = u8 => [...u8].map(b => b.toString(16).padStart(2, '0')).join('');
+async function pbkdf(pw, saltHex, iter){
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveBits']);
+  const salt = Uint8Array.from(saltHex.match(/../g).map(h => parseInt(h, 16)));
+  return hex(new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', salt, iterations: iter || PW_ITER, hash: 'SHA-256' }, key, 256)));
+}
+async function makeLock(pw){
+  const salt = hex(crypto.getRandomValues(new Uint8Array(16)));
+  return JSON.stringify({ v: 1, salt, iter: PW_ITER, hash: await pbkdf(pw, salt, PW_ITER) }, null, 2) + '\n';
+}
+function unlockUI(){ sessionStorage.setItem('mx_unlock', '1'); $('#gate').classList.add('hide'); loadAll(); }
+function lockNow(){ sessionStorage.removeItem('mx_unlock'); location.reload(); }
+async function boot(){
+  if (sessionStorage.getItem('mx_unlock') === '1') return loadAll();
+  if (!window.crypto || !crypto.subtle) return loadAll();
+  let lock = null, status = 'err';
+  try {
+    if (cfg.token) {
+      try { lock = JSON.parse((await ghFile('admin-lock.json')).text); status = 'lock'; }
+      catch (e) { status = e.status === 404 ? 'none' : 'err'; }
+    }
+    if (status === 'err') {
+      const r = await fetch('admin-lock.json?v=' + Date.now(), { cache: 'no-store' });
+      if (r.ok) { lock = await r.json(); status = 'lock'; } else if (r.status === 404) status = 'none';
+    }
+  } catch (_) { status = 'err'; }
+  if (status === 'err') return loadAll();
+  $('#gate').classList.remove('hide');
+  if (status === 'lock') showGate(lock); else showSetup();
+}
+function showGate(lock){
+  $('#gateBody').innerHTML = '<p class="hint">رمز ورود را وارد کنید.</p><input type="password" id="gPw" placeholder="رمز" autocomplete="current-password"><div class="gerr" id="gErr"></div><button class="btn primary" id="gBtn" style="width:100%;justify-content:center;margin-top:6px">ورود</button>';
+  const go = async () => {
+    const pw = $('#gPw').value; if (!pw) return;
+    $('#gBtn').disabled = true;
+    try { const h = await pbkdf(pw, lock.salt, lock.iter); if (h === lock.hash) { unlockUI(); return; } } catch (_) {}
+    await new Promise(r => setTimeout(r, 900));
+    $('#gErr').textContent = 'رمز نادرست است.'; $('#gBtn').disabled = false; $('#gPw').select();
+  };
+  $('#gBtn').onclick = go; $('#gPw').onkeydown = e => { if (e.key === 'Enter') go(); }; $('#gPw').focus();
+}
+function showSetup(){
+  $('#gateBody').innerHTML = '<p class="hint">هنوز رمزی برای پنل تعریف نشده. برای تعیین رمز، نام مخزن و توکن GitHub لازم است (رمز در مخزن ذخیره می‌شود).</p>' +
+    '<label class="f">مخزن</label><input type="text" id="sRepo" class="ltr" value="' + esc(cfg.repo) + '">' +
+    '<label class="f" style="margin-top:6px">توکن</label><input type="password" id="sTok" class="ltr" value="' + esc(cfg.token) + '" autocomplete="off">' +
+    '<label class="f" style="margin-top:6px">رمز جدید</label><input type="password" id="sPw" autocomplete="new-password">' +
+    '<div class="gerr" id="gErr"></div><button class="btn primary" id="sBtn" style="width:100%;justify-content:center;margin-top:6px">تعیین رمز و ورود</button>' +
+    '<button class="btn ghost sm" id="sSkip" style="width:100%;justify-content:center;margin-top:8px">فعلاً بدون رمز ادامه می‌دهم</button>';
+  $('#sSkip').onclick = unlockUI;
+  $('#sBtn').onclick = async () => {
+    const pw = $('#sPw').value;
+    if (pw.length < 6) { $('#gErr').textContent = 'رمز حداقل ۶ کاراکتر باشد.'; return; }
+    cfg.repo = $('#sRepo').value.trim().replace(/^https?:\/\/github\.com\//, '').replace(/\/$/, ''); cfg.token = $('#sTok').value.trim();
+    $('#sBtn').disabled = true; $('#gErr').textContent = 'در حال ذخیره…';
+    try {
+      await putFile('admin-lock.json', toB64(await makeLock(pw)), 'admin: set panel password');
+      localStorage.setItem('mx_cfg', JSON.stringify(cfg)); loadCfg(); unlockUI();
+    } catch (e) { $('#gErr').textContent = '❌ ' + e.message; $('#sBtn').disabled = false; }
+  };
+}
+async function changePassword(){
+  const pw = $('#newPw').value;
+  if (pw.length < 6) { toast('رمز حداقل ۶ کاراکتر باشد'); return; }
+  if (!cfg.token) { toast('برای ذخیرهٔ رمز، توکن لازم است'); return; }
+  if (!window.crypto || !crypto.subtle) { toast('مرورگر از رمزنگاری پشتیبانی نمی‌کند (HTTPS لازم است)'); return; }
+  try { await putFile('admin-lock.json', toB64(await makeLock(pw)), 'admin: change panel password'); $('#newPw').value = ''; toast('رمز پنل ذخیره شد ✔ (چند دقیقه تا اعمال کامل در همهٔ دستگاه‌ها)', 4000); }
+  catch (e) { toast('❌ ' + e.message, 4000); }
+}
 
 /* ===================== تصاویر ===================== */
 function loadImage(src){ return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; }); }
@@ -800,11 +1053,12 @@ function pickBrand(k){ openPicker(k === 'logo' ? 'logo' : 'item', p => { S.brand
 function clearBrand(k){ S.brand[k] = ''; changed(); renderBrand(); }
 
 /* ===================== ناوبری ===================== */
-function renderAll(){ renderMenuTab(); renderInfo(); renderBrand(); renderPubSummary(); }
+function renderAll(){ renderMenuTab(); renderInfo(); renderBrand(); renderPubSummary(); schedulePreview(); }
 function goTab(t){
   document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.t === t));
-  ['menu','info','brand','publish','guide'].forEach(x => $('#t-' + x).classList.toggle('hide', x !== t));
+  ['menu','info','brand','publish','history','guide'].forEach(x => $('#t-' + x).classList.toggle('hide', x !== t));
   if (t === 'publish') renderPubSummary();
+  if (t === 'history') loadHistory();
   window.scrollTo({ top: 0 });
 }
 document.querySelectorAll('.tab').forEach(b => b.onclick = () => goTab(b.dataset.t));
@@ -812,7 +1066,9 @@ function openIndex(){ window.open('index.html', '_blank'); }
 
 /* ===================== شروع ===================== */
 loadCfg();
-loadAll();
+pvOn = localStorage.getItem('mx_pv') === '1' && window.innerWidth >= 1100;
+applyPv();
+boot();
 </script>
 </body>
 </html>
